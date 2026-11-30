@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { PROJECTS } from "@/config/projects";
@@ -167,11 +167,24 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Flag Language Dropdown + Refined Electric-Lime CTA */}
-        <div className="hidden md:flex md:items-center md:gap-3.5">
+        {/* Right: Flag Language Dropdown + Request Form Button + Electric-Lime CTA */}
+        <div className="hidden md:flex md:items-center md:gap-2.5 lg:gap-3">
           <LanguageSwitcher />
 
           <span className="h-5 w-px bg-white/[0.12]" aria-hidden="true" />
+
+          <Link
+            href="/request"
+            className={cn(
+              "group inline-flex h-10 items-center gap-2 rounded-xl border px-4 text-[13.5px] font-medium tracking-[-0.01em] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]",
+              pathname === "/request"
+                ? "border-[#BEFF46]/65 bg-[#BEFF46]/[0.12] text-[#BEFF46]"
+                : "border-white/[0.14] bg-white/[0.04] text-[#F5F5F5] hover:border-[#BEFF46]/60 hover:bg-white/[0.07] hover:text-[#BEFF46]"
+            )}
+          >
+            <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t("requestProject")}</span>
+          </Link>
 
           <Link
             href={resolveHref("#contact")}
@@ -265,7 +278,16 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="mt-5 pt-1">
+          <div className="mt-5 flex flex-col gap-2.5 pt-1">
+            <Link
+              href="/request"
+              onClick={() => setMobileOpen(false)}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.05] px-6 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#BEFF46]/60 hover:text-[#BEFF46]"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>{t("requestProject")}</span>
+            </Link>
+
             <Link
               href={resolveHref("#contact")}
               onClick={() => setMobileOpen(false)}

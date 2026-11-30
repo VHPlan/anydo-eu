@@ -91,7 +91,7 @@ export function ProjectInquiryForm() {
   }
 
   return (
-    <div className="mt-6 rounded-xl border border-[#26282A] bg-[#101214]/92 p-5 backdrop-blur-md sm:p-7">
+    <div className="rounded-xl border border-[#26282A] bg-[#101214]/92 p-5 backdrop-blur-md sm:p-7">
       <div className="mb-5">
         <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#F5F5F5] sm:text-xl">
           {t("title")}

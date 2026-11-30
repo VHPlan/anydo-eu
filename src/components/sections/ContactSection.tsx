@@ -8,7 +8,6 @@ import type { DirectContactConfig } from "@/config/site";
 import { buildWhatsappHref } from "@/lib/contact-links";
 import { Reveal } from "@/components/animations/Reveal";
 import { EmailActionLink } from "@/components/ui/EmailActionLink";
-import { ProjectInquiryForm } from "@/components/sections/ProjectInquiryForm";
 import { cn } from "@/lib/utils";
 
 interface ContactSectionProps {
@@ -80,7 +79,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1640px] px-5 sm:px-[4.5%]">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
             {/* Left Heading */}
             <div className="lg:col-span-4">
               <Reveal>
@@ -98,59 +97,55 @@ export function ContactSection({ contact }: ContactSectionProps) {
               </Reveal>
             </div>
 
-            {/* Right: Glowing Lime WhatsApp Card + Dark Glass Email Card + Project Brief Form */}
-            <div className="lg:col-span-8">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <a
-                  href={whatsapp.href}
-                  target={whatsapp.external ? "_blank" : undefined}
-                  rel={whatsapp.external ? "noopener noreferrer" : undefined}
-                  className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-[#D4FF82]/75 bg-gradient-to-br from-[#D2FF7A] via-[#BEFF46] to-[#9BE32B] px-6 py-5 text-[#08090A] shadow-[0_0_42px_-8px_rgba(190,255,70,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 sm:px-7"
-                >
-                  <WhatsAppIcon className="h-7 w-7 shrink-0 text-[#08090A]" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">
-                        {t("whatsappLabel")}
-                      </span>
-                      <ArrowUpRight
-                        className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="mt-0.5 text-[13.5px] font-medium text-[#08090A]/80">
-                      {t("whatsappSub")}
-                    </p>
+            {/* Right: Glowing Lime WhatsApp Card + Dark Glass Email Card */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
+              <a
+                href={whatsapp.href}
+                target={whatsapp.external ? "_blank" : undefined}
+                rel={whatsapp.external ? "noopener noreferrer" : undefined}
+                className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-[#D4FF82]/75 bg-gradient-to-br from-[#D2FF7A] via-[#BEFF46] to-[#9BE32B] px-6 py-5 text-[#08090A] shadow-[0_0_42px_-8px_rgba(190,255,70,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 sm:px-7"
+              >
+                <WhatsAppIcon className="h-7 w-7 shrink-0 text-[#08090A]" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">
+                      {t("whatsappLabel")}
+                    </span>
+                    <ArrowUpRight
+                      className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </div>
-                </a>
+                  <p className="mt-0.5 text-[13.5px] font-medium text-[#08090A]/80">
+                    {t("whatsappSub")}
+                  </p>
+                </div>
+              </a>
 
-                <EmailActionLink
-                  contact={contact}
-                  subject={emailSubject}
-                  className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-[#303438] bg-[#101214]/92 px-6 py-5 text-[#F5F5F5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/65 hover:bg-[#15181C] sm:px-7"
-                >
-                  <Mail
-                    className="h-6 w-6 shrink-0 text-[#D4D6DE] transition-colors group-hover:text-[#BEFF46]"
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-display text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
-                        {t("emailLabel")}
-                      </span>
-                      <ArrowRight
-                        className="h-5 w-5 shrink-0 text-[#D4D6DE] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#BEFF46]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="mt-0.5 text-[13.5px] text-[#A1A1AA]">
-                      {t("emailSub")}
-                    </p>
+              <EmailActionLink
+                contact={contact}
+                subject={emailSubject}
+                className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-[#303438] bg-[#101214]/92 px-6 py-5 text-[#F5F5F5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/65 hover:bg-[#15181C] sm:px-7"
+              >
+                <Mail
+                  className="h-6 w-6 shrink-0 text-[#D4D6DE] transition-colors group-hover:text-[#BEFF46]"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-display text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
+                      {t("emailLabel")}
+                    </span>
+                    <ArrowRight
+                      className="h-5 w-5 shrink-0 text-[#D4D6DE] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#BEFF46]"
+                      aria-hidden="true"
+                    />
                   </div>
-                </EmailActionLink>
-              </div>
-
-              <ProjectInquiryForm />
+                  <p className="mt-0.5 text-[13.5px] text-[#A1A1AA]">
+                    {t("emailSub")}
+                  </p>
+                </div>
+              </EmailActionLink>
             </div>
           </div>
         </div>

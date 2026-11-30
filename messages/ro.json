@@ -7,7 +7,9 @@
     "legalTitle": "Mențiuni legale / Impressum — ANYDO",
     "legalDescription": "Informații legale, datele operatorului și detalii de contact pentru ANYDO.",
     "termsTitle": "Termeni și condiții — ANYDO",
-    "termsDescription": "Condiții generale pentru solicitările directe, ofertele personalizate și colaborarea cu ANYDO."
+    "termsDescription": "Condiții generale pentru solicitările directe, ofertele personalizate și colaborarea cu ANYDO.",
+    "requestTitle": "Trimite o cerere — ANYDO",
+    "requestDescription": "Spune-i lui ANYDO ce ai nevoie și trimite detaliile proiectului tău direct pe email."
   },
   "a11y": {
     "skipToContent": "Sari la conținutul principal",
@@ -24,6 +26,7 @@
     "work": "Proiecte",
     "about": "Despre",
     "contact": "Contact",
+    "requestProject": "Trimite cerere",
     "directContact": "Hai să discutăm"
   },
   "hero": {

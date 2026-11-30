@@ -7,7 +7,9 @@
     "legalTitle": "Legal Notice / Impressum — ANYDO",
     "legalDescription": "Legal notice, operator details and contact information for ANYDO.",
     "termsTitle": "Terms & Conditions — ANYDO",
-    "termsDescription": "General terms for direct inquiries, custom digital proposals and collaborations with ANYDO."
+    "termsDescription": "General terms for direct inquiries, custom digital proposals and collaborations with ANYDO.",
+    "requestTitle": "Start a Project — ANYDO",
+    "requestDescription": "Tell ANYDO what you need and send your project details directly by email."
   },
   "a11y": {
     "skipToContent": "Skip to main content",
@@ -24,6 +26,7 @@
     "work": "Work",
     "about": "About",
     "contact": "Contact",
+    "requestProject": "Start a Project",
     "directContact": "Let's talk"
   },
   "hero": {

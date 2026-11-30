@@ -7,7 +7,9 @@
     "legalTitle": "Impressum — ANYDO",
     "legalDescription": "Rechtliche Angaben, Betreiberinformationen und Kontaktmöglichkeiten für ANYDO.",
     "termsTitle": "Allgemeine Hinweise — ANYDO",
-    "termsDescription": "Allgemeine Hinweise zu direkten Anfragen, individuellen Angeboten und der Zusammenarbeit mit ANYDO."
+    "termsDescription": "Allgemeine Hinweise zu direkten Anfragen, individuellen Angeboten und der Zusammenarbeit mit ANYDO.",
+    "requestTitle": "Projekt anfragen — ANYDO",
+    "requestDescription": "Sagen Sie ANYDO, was Sie brauchen, und senden Sie Ihre Projektdetails direkt per E-Mail."
   },
   "a11y": {
     "skipToContent": "Zum Hauptinhalt springen",
@@ -24,6 +26,7 @@
     "work": "Projekte",
     "about": "Über mich",
     "contact": "Kontakt",
+    "requestProject": "Projekt anfragen",
     "directContact": "Kontakt aufnehmen"
   },
   "hero": {
