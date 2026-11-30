@@ -218,27 +218,56 @@
       "close": "Close"
     },
     "form": {
-      "title": "Or send a quick project brief",
-      "subtitle": "Tell me what you need and I will reply directly by email.",
+      "pageLabel": "PROJECT BRIEF",
+      "pageSubtitle": "Share what you want to build, fix or automate. I review every request personally and reply directly with a clear scope, timeline and estimate.",
+      "step01Label": "01 — What can I help you with?",
+      "step01Hint": "Select one or more",
+      "step02Label": "02 — Scope & Timeline (optional)",
+      "step03Label": "03 — Your Details",
+      "budgetLabel": "Estimated Budget",
+      "budgetOptions": ["< €500", "€500 – €1.5k", "€1.5k – €5k", "€5k+", "Not sure yet"],
+      "timelineLabel": "Target Timeline",
+      "timelineOptions": ["ASAP", "2–4 weeks", "1–2 months", "Flexible"],
       "nameLabel": "Your Name",
       "namePlaceholder": "Alex Popescu",
       "emailLabel": "Your Email",
       "emailPlaceholder": "you@example.com",
-      "serviceLabel": "What do you need?",
-      "servicePlaceholder": "Select a category (optional)",
-      "serviceCustom": "Custom Digital Request / Other",
+      "companyLabel": "Company / Website (optional)",
+      "companyPlaceholder": "Company name or URL",
+      "serviceCustom": "Custom Request",
       "messageLabel": "Project Details",
-      "messagePlaceholder": "Describe your idea, goals, timeline or any links...",
-      "submit": "Send Request",
-      "sending": "Sending...",
-      "successTitle": "Message sent!",
-      "successBody": "Thank you. I received your request and will get back to you soon.",
-      "sendAnother": "Send another message",
+      "messagePlaceholder": "Describe your idea, goals, key features, or paste reference links...",
+      "submit": "Send Project Brief",
+      "sending": "Sending brief...",
+      "privacyNote": "Sent directly to ANYDO · No spam, no intermediaries.",
+      "processTitle": "What happens next",
+      "processSteps": [
+        {
+          "num": "01",
+          "title": "Personal Review",
+          "body": "I read your brief directly — no sales reps, no automated tickets."
+        },
+        {
+          "num": "02",
+          "title": "Clear Scope & Estimate",
+          "body": "You receive honest feedback, a practical approach and transparent pricing."
+        },
+        {
+          "num": "03",
+          "title": "Fast, Direct Execution",
+          "body": "Once approved, we start building with direct updates from start to launch."
+        }
+      ],
+      "responseBadge": "Typical response: under 24 hours",
+      "directEmailLabel": "Prefer direct email?",
+      "successTitle": "Project brief received!",
+      "successBody": "Thank you — I received your details and will reply directly to your email soon.",
+      "sendAnother": "Send another brief",
       "errorInvalidName": "Please enter your name (at least 2 characters).",
       "errorInvalidEmail": "Please enter a valid email address.",
       "errorInvalidMessage": "Please write a few details (at least 10 characters).",
       "errorRateLimited": "Too many requests. Please try again in a few minutes.",
-      "errorGeneric": "Could not send right now. Please try emailing contact@anydo.eu directly."
+      "errorGeneric": "Could not send right now. Please email contact@anydo.eu directly."
     }
   },
   "faq": {
