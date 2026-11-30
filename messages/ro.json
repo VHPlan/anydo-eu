@@ -213,6 +213,29 @@
       "openGmail": "Deschide în Gmail",
       "openMailApp": "Deschide aplicația Mail",
       "close": "Închide"
+    },
+    "form": {
+      "title": "Sau trimite rapid ce ai nevoie",
+      "subtitle": "Descrie pe scurt proiectul tău și îți răspund direct pe email.",
+      "nameLabel": "Numele tău",
+      "namePlaceholder": "Alex Popescu",
+      "emailLabel": "Email-ul tău",
+      "emailPlaceholder": "nume@exemplu.ro",
+      "serviceLabel": "Ce ai nevoie?",
+      "servicePlaceholder": "Alege o categorie (opțional)",
+      "serviceCustom": "Solicitare personalizată / Altele",
+      "messageLabel": "Detalii proiect",
+      "messagePlaceholder": "Descrie ideea, obiectivele, termenul sau lasă un link...",
+      "submit": "Trimite solicitarea",
+      "sending": "Se trimite...",
+      "successTitle": "Mesaj trimis!",
+      "successBody": "Mulțumesc! Am primit solicitarea ta și revin cu un răspuns în curând.",
+      "sendAnother": "Trimite alt mesaj",
+      "errorInvalidName": "Te rog introdu numele tău (minim 2 caractere).",
+      "errorInvalidEmail": "Te rog introdu o adresă de email validă.",
+      "errorInvalidMessage": "Te rog scrie câteva detalii (minim 10 caractere).",
+      "errorRateLimited": "Prea multe încercări. Te rog încearcă din nou peste câteva minute.",
+      "errorGeneric": "Nu s-a putut trimite momentan. Te rog scrie direct la contact@anydo.eu."
     }
   },
   "faq": {

@@ -213,6 +213,29 @@
       "openGmail": "In Gmail öffnen",
       "openMailApp": "Mail-App öffnen",
       "close": "Schließen"
+    },
+    "form": {
+      "title": "Oder senden Sie eine kurze Projektanfrage",
+      "subtitle": "Beschreiben Sie kurz Ihr Vorhaben — ich antworte direkt per E-Mail.",
+      "nameLabel": "Ihr Name",
+      "namePlaceholder": "Max Mustermann",
+      "emailLabel": "Ihre E-Mail",
+      "emailPlaceholder": "sie@beispiel.de",
+      "serviceLabel": "Was brauchen Sie?",
+      "servicePlaceholder": "Kategorie wählen (optional)",
+      "serviceCustom": "Individuelle Anfrage / Sonstiges",
+      "messageLabel": "Projektdetails",
+      "messagePlaceholder": "Beschreiben Sie Ihre Idee, Ziele, Zeitrahmen oder Links...",
+      "submit": "Anfrage senden",
+      "sending": "Wird gesendet...",
+      "successTitle": "Nachricht gesendet!",
+      "successBody": "Vielen Dank. Ihre Anfrage ist eingegangen — ich melde mich zeitnah.",
+      "sendAnother": "Weitere Nachricht senden",
+      "errorInvalidName": "Bitte geben Sie Ihren Namen ein (mind. 2 Zeichen).",
+      "errorInvalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "errorInvalidMessage": "Bitte beschreiben Sie Ihr Anliegen kurz (mind. 10 Zeichen).",
+      "errorRateLimited": "Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut.",
+      "errorGeneric": "Senden aktuell nicht möglich. Bitte schreiben Sie direkt an contact@anydo.eu."
     }
   },
   "faq": {

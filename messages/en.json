@@ -213,6 +213,29 @@
       "openGmail": "Open in Gmail",
       "openMailApp": "Open Mail App",
       "close": "Close"
+    },
+    "form": {
+      "title": "Or send a quick project brief",
+      "subtitle": "Tell me what you need and I will reply directly by email.",
+      "nameLabel": "Your Name",
+      "namePlaceholder": "Alex Popescu",
+      "emailLabel": "Your Email",
+      "emailPlaceholder": "you@example.com",
+      "serviceLabel": "What do you need?",
+      "servicePlaceholder": "Select a category (optional)",
+      "serviceCustom": "Custom Digital Request / Other",
+      "messageLabel": "Project Details",
+      "messagePlaceholder": "Describe your idea, goals, timeline or any links...",
+      "submit": "Send Request",
+      "sending": "Sending...",
+      "successTitle": "Message sent!",
+      "successBody": "Thank you. I received your request and will get back to you soon.",
+      "sendAnother": "Send another message",
+      "errorInvalidName": "Please enter your name (at least 2 characters).",
+      "errorInvalidEmail": "Please enter a valid email address.",
+      "errorInvalidMessage": "Please write a few details (at least 10 characters).",
+      "errorRateLimited": "Too many requests. Please try again in a few minutes.",
+      "errorGeneric": "Could not send right now. Please try emailing contact@anydo.eu directly."
     }
   },
   "faq": {
