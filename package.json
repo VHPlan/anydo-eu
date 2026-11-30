@@ -17,6 +17,7 @@
     "test:translations": "node scripts/audit-translations.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.84.0",
     "motion": "^14.14.0",

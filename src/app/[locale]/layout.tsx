@@ -4,6 +4,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import { siteConfig, type AppLocale } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
@@ -183,6 +184,7 @@ export default async function LocaleLayout({
           </div>
           <BackToTopButton />
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
