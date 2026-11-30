@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Check, Copy, Mail, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { DirectContactConfig } from "@/config/site";
@@ -27,11 +28,18 @@ export function EmailContactModal({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open, onClose]);
 
-  if (!open || !contact.emailDisplay) return null;
+  if (!open || !contact.emailDisplay || typeof document === "undefined") {
+    return null;
+  }
 
   const emailAddress = contact.emailDisplay;
   const mailtoHref = buildEmailHref(contact, subject);
@@ -56,9 +64,9 @@ export function EmailContactModal({
     }
   }
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="email-contact-modal-title"
@@ -143,6 +151,7 @@ export function EmailContactModal({
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
