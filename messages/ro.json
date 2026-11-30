@@ -1,0 +1,324 @@
+{
+  "metadata": {
+    "title": "ANYDO — Orice ai nevoie. Tot ce înseamnă digital.",
+    "description": "Studio digital independent pentru web, software, AI, design și creștere online. Transform ideile în soluții digitale puternice și practice.",
+    "privacyTitle": "Politica de confidențialitate — ANYDO",
+    "privacyDescription": "Cum gestionează ANYDO datele personale, cookie-urile și drepturile tale conform GDPR.",
+    "legalTitle": "Mențiuni legale / Impressum — ANYDO",
+    "legalDescription": "Informații legale, datele operatorului și detalii de contact pentru ANYDO.",
+    "termsTitle": "Termeni și condiții — ANYDO",
+    "termsDescription": "Condiții generale pentru solicitările directe, ofertele personalizate și colaborarea cu ANYDO."
+  },
+  "a11y": {
+    "skipToContent": "Sari la conținutul principal",
+    "openMenu": "Deschide meniul de navigare",
+    "closeMenu": "Închide meniul de navigare",
+    "languageSelector": "Selectează limba",
+    "primaryNavigation": "Navigare principală",
+    "footerNavigation": "Navigare subsol",
+    "mobileNavigation": "Navigare mobilă",
+    "backToTop": "Înapoi sus"
+  },
+  "nav": {
+    "services": "Servicii",
+    "work": "Proiecte",
+    "about": "Despre",
+    "contact": "Contact",
+    "directContact": "Hai să discutăm"
+  },
+  "hero": {
+    "availability": "Disponibil internațional",
+    "headlineUpperLine1": "Orice ai",
+    "headlineUpperLine2": "nevoie.",
+    "headlineLowerLine1": "Tot ce înseamnă",
+    "headlineLowerLine2": "digital.",
+    "description": "Studio digital independent pentru web, software, AI, design și creștere online. Transform ideile în soluții digitale puternice și practice.",
+    "whatsappCta": "WhatsApp",
+    "emailCta": "Email"
+  },
+  "statement": {
+    "line1": "Nu mă întreba ce pot să fac.",
+    "line2": "Spune-mi ce ai nevoie.",
+    "body": "Tehnologia nu are o singură direcție. Nici eu. Fie că ai nevoie de ceva construit, reproiectat, automatizat sau rezolvat, ANYDO combină expertiza tehnică, gândirea creativă și o abordare practică pentru provocările tale digitale."
+  },
+  "capabilities": {
+    "label": "SERVICII",
+    "heading": "Fără limite. Doar soluții.",
+    "featuredLabel": "SERVICIU EVIDENȚIAT",
+    "exploreCta": "Discută {service}",
+    "legalNote": "Orice solicitare digitală fezabilă și legală poate fi discutată direct.",
+    "categories": {
+      "webDevelopment": {
+        "title": "Dezvoltare Web",
+        "description": "Website-uri, aplicații web, e-commerce și platforme personalizate.",
+        "featuredDescription": "Experiențe web moderne și rapide, construite să arate impecabil și să funcționeze ireproșabil.",
+        "items": [
+          "Website-uri & landing page-uri",
+          "E-commerce & platforme de rezervări",
+          "Aplicații web, SaaS & portaluri"
+        ]
+      },
+      "softwareProgramming": {
+        "title": "Software & Programare",
+        "description": "Software la comandă, scripturi, API-uri, baze de date și integrări.",
+        "featuredDescription": "Software personalizat, API-uri și integrări construite curat pe fluxurile tale reale.",
+        "items": [
+          "Software personalizat & utilitare",
+          "Sisteme API & baze de date",
+          "Integrări cu servicii terțe"
+        ]
+      },
+      "artificialIntelligence": {
+        "title": "Inteligență Artificială",
+        "description": "Aplicații AI, automatizări, generare de conținut și multe altele.",
+        "featuredDescription": "Agenți AI practici, chatboți personalizați și fluxuri automatizate care elimină munca repetitivă.",
+        "items": [
+          "Aplicații & agenți AI",
+          "Chatboți & asistenți personalizați",
+          "Automatizare fluxuri & procese"
+        ]
+      },
+      "designCreative": {
+        "title": "Design & Creativ",
+        "description": "Design logo, branding, UI/UX, grafică și editare video.",
+        "featuredDescription": "Identități vizuale coerente, interfețe UI/UX, motion graphics și materiale digitale rafinate.",
+        "items": [
+          "Branding & design logo",
+          "Design UI/UX & grafică",
+          "Editare foto, video & motion"
+        ]
+      },
+      "gamingCommunities": {
+        "title": "Gaming & Comunități",
+        "description": "Servere de jocuri, site-uri de gaming, platforme comunitare și altele.",
+        "featuredDescription": "Servere stabile, plugin-uri personalizate, boți Discord și hub-uri de turnee pentru comunități active.",
+        "items": [
+          "Servere de jocuri & plugin-uri",
+          "Platforme comunitare & turnee",
+          "Boți Discord & sisteme de clasament"
+        ]
+      },
+      "digitalBusiness": {
+        "title": "Business Digital",
+        "description": "Digitalizare, platforme cu abonament, plăți și sisteme CRM.",
+        "featuredDescription": "Digitalizare completă, fluxuri de plată, abonamente și platforme interne de management.",
+        "items": [
+          "Digitalizarea afacerii",
+          "Integrări abonamente & plăți",
+          "Sisteme CRM & management"
+        ]
+      },
+      "infrastructureIt": {
+        "title": "Infrastructură & IT",
+        "description": "Găzduire, domenii, VPS, servicii cloud și administrare sisteme.",
+        "featuredDescription": "Găzduire stabilă, arhitectură VPS/cloud, deployment curat și securizare autorizată.",
+        "items": [
+          "Găzduire, domenii & configurare VPS",
+          "Administrare cloud & servere",
+          "Deployment & optimizare"
+        ]
+      },
+      "marketingOnline": {
+        "title": "Marketing & Prezență Online",
+        "description": "SEO, soluții social media, campanii digitale și branding.",
+        "featuredDescription": "Vizibilitate SEO, analytics, materiale publicitare și poziționare online coerentă.",
+        "items": [
+          "SEO & integrări analytics",
+          "Materiale publicitare & social media",
+          "Campanii digitale & branding online"
+        ]
+      },
+      "researchProblemSolving": {
+        "title": "Cercetare & Rezolvare Probleme",
+        "description": "Cercetare digitală, analiză tehnică și design de soluții.",
+        "featuredDescription": "Audituri tehnice aprofundate, cercetare de produs și competitori, plus depanare țintită.",
+        "items": [
+          "Cercetare digitală & de produs",
+          "Analiză tehnică & competitori",
+          "Depanare & soluții personalizate"
+        ]
+      },
+      "streamingMultimedia": {
+        "title": "Streaming & Multimedia",
+        "description": "Platforme de streaming, configurări OBS, overlay-uri și media.",
+        "featuredDescription": "Configurări OBS profesionale, overlay-uri personalizate, platforme video și integrări live.",
+        "items": [
+          "Platforme de streaming & video",
+          "Configurări OBS & overlay-uri",
+          "Integrări multimedia"
+        ]
+      }
+    },
+    "customRequest": {
+      "title": "Solicitări Digitale Personalizate",
+      "description": "Nu orice idee intră într-o categorie. Spune-mi ce ai în minte și hai să explorăm ce este posibil.",
+      "featuredDescription": "Ai o provocare digitală atipică sau multidisciplinară? Scrie-mi direct și stabilim împreună cea mai potrivită soluție.",
+      "items": [
+        "Evaluare deschisă de fezabilitate",
+        "Discuție directă pe WhatsApp sau Email",
+        "Scop transparent & execuție personalizată"
+      ]
+    }
+  },
+  "work": {
+    "label": "PROIECTE SELECTATE",
+    "heading": "O selecție de proiecte recente.",
+    "viewProject": "Vezi proiectul",
+    "status": {
+      "live": "Activ",
+      "in_progress": "În lucru",
+      "completed": "Finalizat",
+      "archived": "Arhivat"
+    }
+  },
+  "about": {
+    "label": "DESPRE / STUDIO",
+    "headingLine1": "Un singur contact.",
+    "headingLine2": "Posibilități nelimitate.",
+    "body": "ANYDO este un studio digital independent multidisciplinar, flexibil, orientat spre rezultate și soluții personalizate. Colaborez direct cu persoane fizice și companii din întreaga lume, transformând ideile în experiențe digitale funcționale și rafinate.",
+    "principles": [
+      {
+        "title": "Comunicare directă",
+        "description": "Un singur contact rapid și dedicat pe tot parcursul proiectului."
+      },
+      {
+        "title": "Soluții personalizate",
+        "description": "Soluții construite pe obiectivele tale, nu pe șabloane."
+      },
+      {
+        "title": "Proces transparent",
+        "description": "Pași clari, termene realiste și comunicare onestă."
+      },
+      {
+        "title": "Disponibilitate internațională",
+        "description": "Colaborare remote flexibilă în EN, DE sau RO."
+      }
+    ]
+  },
+  "contact": {
+    "label": "CONTACT DIRECT",
+    "headingLine1": "Spune-mi ce",
+    "headingLine2": "ai nevoie.",
+    "whatsappLabel": "WhatsApp",
+    "whatsappSub": "Rapid, direct și personal.",
+    "whatsappPrefill": "Salut ANYDO, aș dori să discutăm despre un proiect digital.",
+    "emailLabel": "Email",
+    "emailSub": "Trimite solicitarea ta în detaliu.",
+    "emailSubject": "Solicitare proiect — ANYDO"
+  },
+  "faq": {
+    "label": "ÎNTREBĂRI FRECVENTE",
+    "headingLine1": "Întrebări",
+    "headingLine2": "frecvente.",
+    "items": [
+      {
+        "question": "La ce tipuri de proiecte lucrează ANYDO?",
+        "answer": "ANYDO acoperă o gamă largă de proiecte digitale — de la website-uri, software și automatizări AI până la branding, infrastructură de gaming și rezolvare tehnică personalizată."
+      },
+      {
+        "question": "Cum funcționează procesul de colaborare?",
+        "answer": "Îmi scrii pe WhatsApp sau Email ce ai nevoie. Analizez fezabilitatea, trimit o propunere clară înainte de start, construiesc soluția cu actualizări directe și o livrez cu suportul convenit."
+      },
+      {
+        "question": "Lucrezi cu clienți internaționali?",
+        "answer": "Da. Colaborez remote cu persoane fizice și companii din întreaga lume în engleză, germană sau română."
+      },
+      {
+        "question": "Cât costă un proiect?",
+        "answer": "Fiecare proiect este evaluat individual în funcție de complexitate, scop și volumul estimat de muncă — stabilit transparent înainte de începerea lucrului."
+      },
+      {
+        "question": "Ce fac dacă ideea mea nu apare listată?",
+        "answer": "Scrie-mi direct pe WhatsApp sau Email. Orice solicitare digitală fezabilă și legală poate fi evaluată și planificată."
+      },
+      {
+        "question": "Cum pot lua legătura?",
+        "answer": "Direct prin WhatsApp sau Email folosind butoanele de contact de mai sus — fără formulare, cozi de așteptare sau intermediari."
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "Confidențialitate",
+    "legalNotice": "Mențiuni legale",
+    "terms": "Termeni",
+    "cookieSettings": "Setări cookie",
+    "tagline": "Anything. Everything. Online.",
+    "copyright": "© {year} ANYDO."
+  },
+  "cookies": {
+    "title": "Preferințe cookie și confidențialitate",
+    "description": "ANYDO respectă principiul privacy by design. Nu sunt folosite trackere publicitare terțe sau analytics intruzive.",
+    "essentialTitle": "Stocare strict necesară",
+    "essentialDescription": "Folosită exclusiv pentru a reține limba selectată (EN / DE / RO).",
+    "alwaysActive": "Mereu activ",
+    "save": "Salvează preferințele",
+    "close": "Închide"
+  },
+  "legal": {
+    "backHome": "Înapoi la ANYDO",
+    "incompleteNoticeTitle": "Configurare legală necesară înainte de lansare",
+    "incompleteNoticeBody": "Datele legale ale operatorului nu au fost încă completate în variabilele de mediu. Înainte de publicarea în producție în Germania sau Uniunea Europeană, proprietarul brandului trebuie să completeze și să verifice juridic toate câmpurile de Impressum și GDPR.",
+    "privacy": {
+      "label": "LEGAL / CONFIDENȚIALITATE",
+      "title": "Politica de confidențialitate",
+      "intro": "Protejarea datelor tale personale este o prioritate esențială pentru ANYDO. Această politică explică ce date sunt prelucrate la vizitarea website-ului sau la contactul direct prin WhatsApp sau Email, conform GDPR / DSGVO.",
+      "sections": [
+        {
+          "heading": "1. Operatorul de date",
+          "body": "Operatorul responsabil pentru prelucrarea datelor pe acest website este cel menționat în pagina Mențiuni legale / Impressum."
+        },
+        {
+          "heading": "2. Găzduire și jurnale de server",
+          "body": "La accesarea website-ului, infrastructura de găzduire poate prelucra temporar jurnale tehnice (adresa IP, data și ora, ruta accesată și tipul browserului) pentru securitate și stabilitate (Art. 6 alin. 1 lit. f GDPR)."
+        },
+        {
+          "heading": "3. Contact direct prin Email sau WhatsApp",
+          "body": "Dacă contactezi ANYDO direct prin Email sau WhatsApp, datele pe care alegi să le transmiți sunt prelucrate exclusiv pentru evaluarea și răspunsul la solicitarea ta (Art. 6 alin. 1 lit. b GDPR). La utilizarea WhatsApp se aplică suplimentar politica WhatsApp Ireland Limited."
+        },
+        {
+          "heading": "4. Cookie-uri și stocare locală",
+          "body": "Acest website stochează exclusiv preferința de limbă selectată (EN, DE sau RO). Nu sunt încărcate cookie-uri de marketing sau urmărire comportamentală."
+        },
+        {
+          "heading": "5. Drepturile tale conform GDPR",
+          "body": "Ai dreptul de acces, rectificare, ștergere, restricționare a prelucrării, portabilitate a datelor și dreptul de a depune o plângere la autoritatea de supraveghere competentă."
+        }
+      ]
+    },
+    "impressum": {
+      "label": "LEGAL / IMPRESSUM",
+      "title": "Mențiuni legale / Impressum",
+      "intro": "Informații furnizate conform cerințelor aplicabile privind serviciile digitale din Uniunea Europeană și Germania (ex. § 5 DDG).",
+      "fields": {
+        "entity": "Operator / Brand",
+        "representative": "Persoană responsabilă",
+        "address": "Adresă",
+        "contact": "Contact",
+        "vatId": "Cod de identificare TVA",
+        "register": "Date de înregistrare"
+      },
+      "notConfigured": "De completat de proprietarul brandului înainte de lansare.",
+      "liabilityHeading": "Răspundere pentru conținut și linkuri externe",
+      "liabilityBody": "Conținutul acestui website este redactat cu atenție. Responsabilitatea pentru conținutul paginilor externe aparține exclusiv operatorilor acestora."
+    },
+    "terms": {
+      "label": "LEGAL / TERMENI",
+      "title": "Termeni și condiții",
+      "intro": "Note generale care prezintă modul în care sunt structurate solicitările directe, ofertele și colaborările cu ANYDO.",
+      "sections": [
+        {
+          "heading": "1. Solicitări fără caracter obligatoriu",
+          "body": "Contactul direct prin WhatsApp sau Email nu creează un contract obligatoriu; servește exclusiv evaluării fezabilității și pregătirii unei propuneri personalizate."
+        },
+        {
+          "heading": "2. Oferte individuale și scop",
+          "body": "Livrabilele, termenele, prețurile și eventualele servicii de mentenanță sunt stabilite individual în scris înainte de începerea proiectului."
+        },
+        {
+          "heading": "3. Cadru legal și etic",
+          "body": "ANYDO acceptă exclusiv proiecte care respectă legislația aplicabilă, standardele etice și fezabilitatea tehnică."
+        }
+      ]
+    }
+  }
+}

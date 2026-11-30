@@ -1,0 +1,50 @@
+[
+  {
+    "locale": "EN",
+    "mode": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 92
+  },
+  {
+    "locale": "EN",
+    "mode": "mobile",
+    "performance": 95,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 92
+  },
+  {
+    "locale": "DE",
+    "mode": "desktop",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 92
+  },
+  {
+    "locale": "DE",
+    "mode": "mobile",
+    "performance": 95,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 92
+  },
+  {
+    "locale": "RO",
+    "mode": "desktop",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 92
+  },
+  {
+    "locale": "RO",
+    "mode": "mobile",
+    "performance": 91,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 92
+  }
+]

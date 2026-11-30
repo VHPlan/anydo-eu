@@ -1,0 +1,324 @@
+{
+  "metadata": {
+    "title": "ANYDO — Was auch immer Sie brauchen. Alles rund ums Digitale.",
+    "description": "Unabhängiges Digitalstudio für Web, Software, KI, Design und Online-Wachstum. Ideen verwandelt in starke, praxisnahe digitale Lösungen.",
+    "privacyTitle": "Datenschutzerklärung — ANYDO",
+    "privacyDescription": "Informationen zur Verarbeitung personenbezogener Daten, Cookies und Ihren Rechten nach DSGVO bei ANYDO.",
+    "legalTitle": "Impressum — ANYDO",
+    "legalDescription": "Rechtliche Angaben, Betreiberinformationen und Kontaktmöglichkeiten für ANYDO.",
+    "termsTitle": "Allgemeine Hinweise — ANYDO",
+    "termsDescription": "Allgemeine Hinweise zu direkten Anfragen, individuellen Angeboten und der Zusammenarbeit mit ANYDO."
+  },
+  "a11y": {
+    "skipToContent": "Zum Hauptinhalt springen",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen",
+    "languageSelector": "Sprache auswählen",
+    "primaryNavigation": "Hauptnavigation",
+    "footerNavigation": "Footer-Navigation",
+    "mobileNavigation": "Mobile Navigation",
+    "backToTop": "Nach oben"
+  },
+  "nav": {
+    "services": "Leistungen",
+    "work": "Projekte",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "directContact": "Kontakt aufnehmen"
+  },
+  "hero": {
+    "availability": "Weltweit verfügbar",
+    "headlineUpperLine1": "Was auch immer",
+    "headlineUpperLine2": "Sie brauchen.",
+    "headlineLowerLine1": "Alles rund ums",
+    "headlineLowerLine2": "Digitale.",
+    "description": "Unabhängiges Digitalstudio für Web, Software, KI, Design und Online-Wachstum. Ich verwandle Ideen in starke, praxisnahe digitale Lösungen.",
+    "whatsappCta": "WhatsApp",
+    "emailCta": "E-Mail"
+  },
+  "statement": {
+    "line1": "Fragen Sie mich nicht, was ich kann.",
+    "line2": "Sagen Sie mir, was Sie brauchen.",
+    "body": "Technologie kennt keine einzige Richtung. Ich auch nicht. Ob etwas neu entwickelt, umgestaltet, automatisiert oder gelöst werden muss – ANYDO verbindet technische Expertise, kreatives Denken und einen praxisnahen Ansatz."
+  },
+  "capabilities": {
+    "label": "LEISTUNGEN",
+    "heading": "Keine Grenzen. Nur Lösungen.",
+    "featuredLabel": "AUSGEWÄHLTE LEISTUNG",
+    "exploreCta": "{service} anfragen",
+    "legalNote": "Jede machbare und rechtmäßige digitale Anfrage kann direkt besprochen werden.",
+    "categories": {
+      "webDevelopment": {
+        "title": "Webentwicklung",
+        "description": "Websites, Web-Apps, E-Commerce und individuelle Plattformen.",
+        "featuredDescription": "Moderne, performante Web-Erlebnisse – visuell stark und technisch zuverlässig umgesetzt.",
+        "items": [
+          "Websites & Landingpages",
+          "E-Commerce & Buchungsplattformen",
+          "Webanwendungen, SaaS & Portale"
+        ]
+      },
+      "softwareProgramming": {
+        "title": "Software & Programmierung",
+        "description": "Individuelle Software, Skripte, APIs, Datenbanken und Integrationen.",
+        "featuredDescription": "Maßgeschneiderte Software, Schnittstellen und Automatisierungen passend zu Ihren Abläufen.",
+        "items": [
+          "Individuelle Software & Tools",
+          "API- & Datenbanksysteme",
+          "Drittanbieter-Integrationen"
+        ]
+      },
+      "artificialIntelligence": {
+        "title": "Künstliche Intelligenz",
+        "description": "KI-Anwendungen, Automatisierung, Content-Generierung und mehr.",
+        "featuredDescription": "Praxisnahe KI-Agenten, Chatbots und automatisierte Workflows für messbare Entlastung.",
+        "items": [
+          "KI-Apps & autonome Agenten",
+          "Individuelle Chatbots & Assistenten",
+          "Workflow- & Prozessautomatisierung"
+        ]
+      },
+      "designCreative": {
+        "title": "Design & Kreatives",
+        "description": "Logo-Design, Branding, UI/UX, Grafikdesign und Videobearbeitung.",
+        "featuredDescription": "Stimmige Markenidentitäten, UI/UX-Interfaces, Motion Graphics und präzise digitale Inhalte.",
+        "items": [
+          "Branding & Logo-Design",
+          "UI/UX- & Grafikdesign",
+          "Foto-, Video- & Motion-Bearbeitung"
+        ]
+      },
+      "gamingCommunities": {
+        "title": "Gaming & Communities",
+        "description": "Gameserver, Gaming-Websites, Community-Plattformen und mehr.",
+        "featuredDescription": "Stabile Gameserver, individuelle Plugins, Discord-Bots und Turnier-Infrastruktur.",
+        "items": [
+          "Gameserver & eigene Plugins",
+          "Community- & Turnierplattformen",
+          "Discord-Bots & Ranglistensysteme"
+        ]
+      },
+      "digitalBusiness": {
+        "title": "Digitales Business",
+        "description": "Unternehmensdigitalisierung, Abo-Plattformen, Zahlungen und CRM.",
+        "featuredDescription": "Ganzheitliche Digitalisierung, Zahlungsintegrationen, Abos und interne Verwaltungssysteme.",
+        "items": [
+          "Unternehmensdigitalisierung",
+          "Abo- & Zahlungsintegrationen",
+          "CRM- & Verwaltungsplattformen"
+        ]
+      },
+      "infrastructureIt": {
+        "title": "Infrastruktur & IT",
+        "description": "Hosting, Domains, VPS, Cloud-Services und Systemverwaltung.",
+        "featuredDescription": "Zuverlässiges Hosting, VPS-/Cloud-Architektur, saubere Deployments und Sicherheitsverbesserungen.",
+        "items": [
+          "Hosting, Domains & VPS-Setup",
+          "Cloud- & Server-Administration",
+          "Deployment & Performance-Optimierung"
+        ]
+      },
+      "marketingOnline": {
+        "title": "Marketing & Online-Präsenz",
+        "description": "SEO, Social-Media-Lösungen, digitale Kampagnen und Branding.",
+        "featuredDescription": "Sichtbarkeit in Suchmaschinen, Analytics, Creatives und konsistentes Online-Branding.",
+        "items": [
+          "SEO & Analytics-Integrationen",
+          "Werbemittel & Social Media",
+          "Digitale Kampagnen & Online-Branding"
+        ]
+      },
+      "researchProblemSolving": {
+        "title": "Recherche & Problemlösung",
+        "description": "Digitale Recherche, technische Analyse und Lösungsdesign.",
+        "featuredDescription": "Fundierte Technik-Audits, Produkt- und Wettbewerbsanalysen sowie gezielte Fehlerbehebung.",
+        "items": [
+          "Digitale & Produktrecherche",
+          "Technik- & Wettbewerbsanalyse",
+          "Troubleshooting & Lösungsdesign"
+        ]
+      },
+      "streamingMultimedia": {
+        "title": "Streaming & Multimedia",
+        "description": "Streaming-Plattformen, OBS-Setups, Overlays und Medien.",
+        "featuredDescription": "Professionelle OBS-Konfigurationen, individuelle Overlays, Video-Plattformen und Live-Integrationen.",
+        "items": [
+          "Streaming- & Video-Plattformen",
+          "OBS-Setups & individuelle Overlays",
+          "Multimedia-Integrationen"
+        ]
+      }
+    },
+    "customRequest": {
+      "title": "Individuelle digitale Anfragen",
+      "description": "Nicht jede Idee passt in eine Kategorie. Schildern Sie mir Ihr Vorhaben und wir prüfen gemeinsam, was möglich ist.",
+      "featuredDescription": "Sie haben eine besondere oder fachübergreifende digitale Herausforderung? Schreiben Sie mir direkt – wir entwickeln gemeinsam den passenden Ansatz.",
+      "items": [
+        "Offene Machbarkeitsprüfung",
+        "Direkter Austausch per WhatsApp oder E-Mail",
+        "Transparenter Umfang & persönliche Umsetzung"
+      ]
+    }
+  },
+  "work": {
+    "label": "AUSGEWÄHLTE PROJEKTE",
+    "heading": "Eine Auswahl aktueller Projekte.",
+    "viewProject": "Projekt ansehen",
+    "status": {
+      "live": "Live",
+      "in_progress": "In Arbeit",
+      "completed": "Abgeschlossen",
+      "archived": "Archiviert"
+    }
+  },
+  "about": {
+    "label": "ÜBER MICH / STUDIO",
+    "headingLine1": "Ein Kontakt.",
+    "headingLine2": "Unbegrenzte Möglichkeiten.",
+    "body": "ANYDO ist ein unabhängiges, multidisziplinäres Digitalstudio – flexibel, ergebnisorientiert und fokussiert auf maßgeschneiderte Lösungen. Ich arbeite direkt mit Privatpersonen und Unternehmen weltweit zusammen und verwandle Ideen in funktionale, hochwertige digitale Erlebnisse.",
+    "principles": [
+      {
+        "title": "Direkte Kommunikation",
+        "description": "Ein einziger, verlässlicher Ansprechpartner für das gesamte Projekt."
+      },
+      {
+        "title": "Maßgeschneiderte Lösungen",
+        "description": "Lösungen rund um Ihre Ziele – keine Standardvorlagen."
+      },
+      {
+        "title": "Transparenter Ablauf",
+        "description": "Klare Schritte, realistische Zeitpläne und ehrliche Kommunikation."
+      },
+      {
+        "title": "Internationale Reichweite",
+        "description": "Flexible Remote-Zusammenarbeit auf EN, DE oder RO."
+      }
+    ]
+  },
+  "contact": {
+    "label": "DIREKTER KONTAKT",
+    "headingLine1": "Sagen Sie mir,",
+    "headingLine2": "was Sie brauchen.",
+    "whatsappLabel": "WhatsApp",
+    "whatsappSub": "Schnell, direkt und persönlich.",
+    "whatsappPrefill": "Hallo ANYDO, ich möchte gerne ein digitales Projekt besprechen.",
+    "emailLabel": "E-Mail",
+    "emailSub": "Senden Sie Ihre Anfrage im Detail.",
+    "emailSubject": "Projektanfrage — ANYDO"
+  },
+  "faq": {
+    "label": "FAQ",
+    "headingLine1": "Häufig gestellte",
+    "headingLine2": "Fragen.",
+    "items": [
+      {
+        "question": "Welche Art von Projekten übernimmt ANYDO?",
+        "answer": "ANYDO deckt ein breites digitales Spektrum ab – von Websites, Software und KI-Automatisierung bis zu Branding, Gaming-Infrastruktur und individueller technischer Problemlösung."
+      },
+      {
+        "question": "Wie läuft die Zusammenarbeit ab?",
+        "answer": "Sie schildern mir Ihr Anliegen per WhatsApp oder E-Mail. Ich prüfe die Machbarkeit, erstelle ein klares Angebot vorab, setze das Projekt im direkten Austausch um und übergebe es inklusive vereinbartem Support."
+      },
+      {
+        "question": "Arbeiten Sie mit internationalen Kunden?",
+        "answer": "Ja. Ich arbeite remote mit Privatpersonen und Unternehmen weltweit auf Englisch, Deutsch oder Rumänisch zusammen."
+      },
+      {
+        "question": "Wie viel kostet ein Projekt?",
+        "answer": "Jedes Projekt wird individuell anhand von Komplexität, Umfang und geschätztem Aufwand kalkuliert – immer transparent vor Projektbeginn."
+      },
+      {
+        "question": "Was ist, wenn meine Idee nicht aufgeführt ist?",
+        "answer": "Schreiben Sie mir einfach direkt per WhatsApp oder E-Mail. Jede machbare und rechtmäßige digitale Anfrage wird offen geprüft."
+      },
+      {
+        "question": "Wie kann ich Kontakt aufnehmen?",
+        "answer": "Direkt per WhatsApp oder E-Mail über die Kontakt-Buttons oben – ohne Formulare, Warteschlangen oder Umwege."
+      }
+    ]
+  },
+  "footer": {
+    "privacy": "Datenschutz",
+    "legalNotice": "Impressum",
+    "terms": "Hinweise",
+    "cookieSettings": "Cookie-Einstellungen",
+    "tagline": "Anything. Everything. Online.",
+    "copyright": "© {year} ANYDO."
+  },
+  "cookies": {
+    "title": "Cookie- & Datenschutzeinstellungen",
+    "description": "ANYDO folgt Privacy by Design. Es werden keine Werbe-Tracker von Drittanbietern oder invasives Tracking eingesetzt.",
+    "essentialTitle": "Technisch notwendige Speicherung",
+    "essentialDescription": "Dient ausschließlich dazu, Ihre gewählte Sprache (EN / DE / RO) zu speichern.",
+    "alwaysActive": "Immer aktiv",
+    "save": "Einstellungen speichern",
+    "close": "Schließen"
+  },
+  "legal": {
+    "backHome": "Zurück zu ANYDO",
+    "incompleteNoticeTitle": "Rechtliche Angaben vor Veröffentlichung erforderlich",
+    "incompleteNoticeBody": "Die rechtlichen Betreiberangaben sind in den Umgebungsvariablen noch nicht vollständig hinterlegt. Vor dem produktiven Betrieb in Deutschland oder der EU müssen alle Impressums- und DSGVO-Angaben vom Markeninhaber ergänzt und juristisch geprüft werden.",
+    "privacy": {
+      "label": "RECHTLICHES / DATENSCHUTZ",
+      "title": "Datenschutzerklärung",
+      "intro": "Der Schutz Ihrer personenbezogenen Daten hat bei ANYDO höchste Priorität. Diese Datenschutzerklärung informiert Sie gemäß DSGVO darüber, welche Daten beim Besuch dieser Website oder bei der direkten Kontaktaufnahme per WhatsApp oder E-Mail verarbeitet werden.",
+      "sections": [
+        {
+          "heading": "1. Verantwortliche Stelle",
+          "body": "Verantwortlich für die Datenverarbeitung auf dieser Website ist der im Impressum angegebene Betreiber."
+        },
+        {
+          "heading": "2. Hosting & Server-Logfiles",
+          "body": "Beim Aufruf dieser Website verarbeitet die Hosting-Infrastruktur vorübergehend technische Zugriffsdaten (IP-Adresse, Zeitstempel, aufgerufener Pfad und Browsertyp) zur Gewährleistung von Sicherheit und Stabilität (Art. 6 Abs. 1 lit. f DSGVO)."
+        },
+        {
+          "heading": "3. Direkter Kontakt per E-Mail oder WhatsApp",
+          "body": "Wenn Sie ANYDO direkt per E-Mail oder WhatsApp kontaktieren, werden die von Ihnen mitgeteilten Angaben ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Bei Nutzung von WhatsApp gilt zusätzlich die Datenschutzerklärung der WhatsApp Ireland Limited."
+        },
+        {
+          "heading": "4. Cookies & lokale Speicherung",
+          "body": "Diese Website speichert ausschließlich Ihre gewählte Sprachpräferenz (EN, DE oder RO). Es werden keine Marketing- oder Tracking-Cookies von Drittanbietern eingesetzt."
+        },
+        {
+          "heading": "5. Ihre Rechte nach DSGVO",
+          "body": "Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Beschwerde bei einer zuständigen Datenschutz-Aufsichtsbehörde."
+        }
+      ]
+    },
+    "impressum": {
+      "label": "RECHTLICHES / IMPRESSUM",
+      "title": "Impressum",
+      "intro": "Angaben gemäß den geltenden Informationspflichten in der Europäischen Union und Deutschland (z. B. § 5 DDG).",
+      "fields": {
+        "entity": "Betreiber / Marke",
+        "representative": "Verantwortliche Person",
+        "address": "Anschrift",
+        "contact": "Kontakt",
+        "vatId": "Umsatzsteuer-Identifikationsnummer",
+        "register": "Registerangaben"
+      },
+      "notConfigured": "Vor Veröffentlichung vom Markeninhaber zu ergänzen.",
+      "liabilityHeading": "Haftung für Inhalte & externe Links",
+      "liabilityBody": "Alle Inhalte dieser Website wurden mit großer Sorgfalt erstellt. Für Inhalte externer verlinkter Seiten sind stets die jeweiligen Betreiber verantwortlich."
+    },
+    "terms": {
+      "label": "RECHTLICHES / HINWEISE",
+      "title": "Allgemeine Hinweise",
+      "intro": "Diese Hinweise beschreiben den Rahmen für direkte Anfragen, individuelle Angebote und die Zusammenarbeit mit ANYDO.",
+      "sections": [
+        {
+          "heading": "1. Unverbindliche Anfragen",
+          "body": "Eine Nachricht per WhatsApp oder E-Mail begründet keinen verbindlichen Vertrag, sondern dient der Prüfung der Machbarkeit und Vorbereitung eines Angebots."
+        },
+        {
+          "heading": "2. Individuelle Angebote & Leistungsumfang",
+          "body": "Leistungsumfang, Zeitplan, Vergütung und optionale Wartungsleistungen werden vor Projektbeginn individuell schriftlich vereinbart."
+        },
+        {
+          "heading": "3. Rechtmäßige und ethische Leistungen",
+          "body": "ANYDO übernimmt ausschließlich Projekte, die mit geltendem Recht, ethischen Grundsätzen und technischer Machbarkeit vereinbar sind."
+        }
+      ]
+    }
+  }
+}
