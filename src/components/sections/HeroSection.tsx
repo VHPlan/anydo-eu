@@ -1,7 +1,8 @@
 import { ArrowRight, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { DirectContactConfig } from "@/config/site";
-import { buildEmailHref, buildWhatsappHref } from "@/lib/contact-links";
+import { buildWhatsappHref } from "@/lib/contact-links";
+import { EmailActionLink } from "@/components/ui/EmailActionLink";
 
 interface HeroSectionProps {
   contact: DirectContactConfig;
@@ -40,7 +41,7 @@ export function HeroSection({ contact }: HeroSectionProps) {
   const tContact = useTranslations("contact");
 
   const whatsapp = buildWhatsappHref(contact, tContact("whatsappPrefill"));
-  const emailHref = buildEmailHref(contact, tContact("emailSubject"));
+  const emailSubject = tContact("emailSubject");
 
   return (
     <section
@@ -116,14 +117,15 @@ export function HeroSection({ contact }: HeroSectionProps) {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
-              <a
-                href={emailHref}
+              <EmailActionLink
+                contact={contact}
+                subject={emailSubject}
                 className="inline-flex h-12 items-center gap-2.5 rounded-[7px] border border-[#303438] bg-[#101214]/88 px-6 text-[14.5px] font-medium text-[#F5F5F5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/70 hover:bg-[#171A1C] active:scale-[0.98]"
               >
                 <Mail className="h-4 w-4 text-[#D4D6DE]" aria-hidden="true" />
                 <span>{t("emailCta")}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </EmailActionLink>
             </div>
           </div>
 
@@ -186,14 +188,15 @@ export function HeroSection({ contact }: HeroSectionProps) {
                 <span>{t("whatsappCta")}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a
-                href={emailHref}
+              <EmailActionLink
+                contact={contact}
+                subject={emailSubject}
                 className="inline-flex h-11 items-center gap-2 rounded-[7px] border border-[#303438] bg-[#101214]/90 px-5 text-sm font-medium text-[#F5F5F5]"
               >
                 <Mail className="h-4 w-4 text-[#D4D6DE]" aria-hidden="true" />
                 <span>{t("emailCta")}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </EmailActionLink>
             </div>
           </div>
 
@@ -246,14 +249,15 @@ export function HeroSection({ contact }: HeroSectionProps) {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <a
-              href={emailHref}
+            <EmailActionLink
+              contact={contact}
+              subject={emailSubject}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-[7px] border border-[#303438] bg-[#101214] px-4 text-sm font-medium text-[#F5F5F5]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
               <span>{t("emailCta")}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </EmailActionLink>
           </div>
         </div>
       </div>

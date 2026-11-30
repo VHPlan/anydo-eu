@@ -204,7 +204,16 @@
     "whatsappPrefill": "Salut ANYDO, aș dori să discutăm despre un proiect digital.",
     "emailLabel": "Email",
     "emailSub": "Trimite solicitarea ta în detaliu.",
-    "emailSubject": "Solicitare proiect — ANYDO"
+    "emailSubject": "Solicitare proiect — ANYDO",
+    "emailModal": {
+      "title": "Trimite un Email",
+      "description": "Alege cum preferi să ne scrii sau copiază adresa de email direct.",
+      "copy": "Copiază",
+      "copied": "Copiat",
+      "openGmail": "Deschide în Gmail",
+      "openMailApp": "Deschide aplicația Mail",
+      "close": "Închide"
+    }
   },
   "faq": {
     "label": "ÎNTREBĂRI FRECVENTE",

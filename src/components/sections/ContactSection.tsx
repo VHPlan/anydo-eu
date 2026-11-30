@@ -5,8 +5,9 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Mail, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { DirectContactConfig } from "@/config/site";
-import { buildEmailHref, buildWhatsappHref } from "@/lib/contact-links";
+import { buildWhatsappHref } from "@/lib/contact-links";
 import { Reveal } from "@/components/animations/Reveal";
+import { EmailActionLink } from "@/components/ui/EmailActionLink";
 import { cn } from "@/lib/utils";
 
 interface ContactSectionProps {
@@ -43,7 +44,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const whatsapp = buildWhatsappHref(contact, t("whatsappPrefill"));
-  const emailHref = buildEmailHref(contact, t("emailSubject"));
+  const emailSubject = t("emailSubject");
 
   return (
     <>
@@ -121,8 +122,9 @@ export function ContactSection({ contact }: ContactSectionProps) {
                 </div>
               </a>
 
-              <a
-                href={emailHref}
+              <EmailActionLink
+                contact={contact}
+                subject={emailSubject}
                 className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-[#303438] bg-[#101214]/92 px-6 py-5 text-[#F5F5F5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/65 hover:bg-[#15181C] sm:px-7"
               >
                 <Mail
@@ -143,7 +145,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
                     {t("emailSub")}
                   </p>
                 </div>
-              </a>
+              </EmailActionLink>
             </div>
           </div>
         </div>

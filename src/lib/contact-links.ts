@@ -24,3 +24,15 @@ export function buildEmailHref(
   const separator = contact.emailHref.includes("?") ? "&" : "?";
   return `${contact.emailHref}${separator}subject=${encodeURIComponent(subject)}`;
 }
+
+export function buildGmailComposeHref(
+  contact: DirectContactConfig,
+  subject: string
+): string | null {
+  if (!contact.emailDisplay) {
+    return null;
+  }
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    contact.emailDisplay
+  )}&su=${encodeURIComponent(subject)}`;
+}

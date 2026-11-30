@@ -204,7 +204,16 @@
     "whatsappPrefill": "Hello ANYDO, I would like to discuss a digital project.",
     "emailLabel": "Email",
     "emailSub": "Send your request in detail.",
-    "emailSubject": "Project Inquiry — ANYDO"
+    "emailSubject": "Project Inquiry — ANYDO",
+    "emailModal": {
+      "title": "Send an Email",
+      "description": "Choose how you want to reach ANYDO or copy the email address directly.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "openGmail": "Open in Gmail",
+      "openMailApp": "Open Mail App",
+      "close": "Close"
+    }
   },
   "faq": {
     "label": "FAQ",
