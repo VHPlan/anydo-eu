@@ -18,6 +18,22 @@ export default async function HomePage({
 
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero-cinematic-mobile.avif"
+        type="image/avif"
+        media="(max-width: 767px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero-cinematic.avif"
+        type="image/avif"
+        media="(min-width: 768px)"
+        fetchPriority="high"
+      />
       <HeroSection contact={contact} />
       <BrandStatementSection />
       <CapabilitiesSection />

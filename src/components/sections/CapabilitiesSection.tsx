@@ -159,7 +159,9 @@ export function CapabilitiesSection() {
                     type="button"
                     data-service-id={entry.id}
                     onClick={() => setActiveId(entry.id)}
-                    onMouseEnter={() => setActiveId(entry.id)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setActiveId(entry.id);
+                    }}
                     aria-pressed={isActive}
                     className={cn(
                       "group flex w-full items-start gap-3.5 border-b py-4 text-left transition-colors duration-200 cursor-pointer",
@@ -207,7 +209,9 @@ export function CapabilitiesSection() {
               type="button"
               data-service-id="customRequest"
               onClick={() => setActiveId("customRequest")}
-              onMouseEnter={() => setActiveId("customRequest")}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setActiveId("customRequest");
+              }}
               aria-pressed={isCustomActive}
               className={cn(
                 "group mt-4 flex w-full items-start gap-3.5 rounded-lg border px-4 py-3.5 text-left transition-all duration-200 cursor-pointer",
@@ -262,7 +266,7 @@ export function CapabilitiesSection() {
                     alt={activeEntry.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    quality={90}
+                    quality={75}
                     className={cn(
                       "scale-[1.03] object-cover select-none",
                       activeEntry.imagePosition

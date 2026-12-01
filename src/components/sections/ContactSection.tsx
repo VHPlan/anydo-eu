@@ -125,7 +125,7 @@ export function ContactSection({ contact }: ContactSectionProps) {
               <EmailActionLink
                 contact={contact}
                 subject={emailSubject}
-                className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-[#303438] bg-[#101214]/92 px-6 py-5 text-[#F5F5F5] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/65 hover:bg-[#15181C] sm:px-7"
+                className="group flex min-h-[104px] items-center gap-4 rounded-xl border border-[#303438] bg-[#101214]/95 px-6 py-5 text-[#F5F5F5] transition-colors duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/65 hover:bg-[#15181C] sm:px-7 md:bg-[#101214]/92 md:backdrop-blur-md"
               >
                 <Mail
                   className="h-6 w-6 shrink-0 text-[#D4D6DE] transition-colors group-hover:text-[#BEFF46]"

@@ -16,6 +16,9 @@ const ALL_NAV_ITEMS = [
   { key: "contact", id: "contact", href: "#contact" },
 ] as const;
 
+const NAV_ITEMS =
+  PROJECTS.length > 0 ? ALL_NAV_ITEMS : ALL_NAV_ITEMS.filter((item) => item.key !== "work");
+
 export function Navbar() {
   const t = useTranslations("nav");
   const tA11y = useTranslations("a11y");
@@ -26,8 +29,7 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
   const isHomePage = pathname === "/" || pathname === "";
-  const navItems =
-    PROJECTS.length > 0 ? ALL_NAV_ITEMS : ALL_NAV_ITEMS.filter((item) => item.key !== "work");
+  const navItems = NAV_ITEMS;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -92,10 +94,10 @@ export function Navbar() {
       {/* Floating Smoked-Glass Navigation Bar */}
       <div
         className={cn(
-          "relative mx-auto flex h-[64px] w-full max-w-[1640px] items-center justify-between gap-4 rounded-2xl border px-4 transition-all duration-300 sm:px-6 md:h-[76px] lg:px-7",
+          "relative mx-auto flex h-[64px] w-full max-w-[1640px] items-center justify-between gap-4 rounded-2xl border px-4 transition-[background-color,border-color,box-shadow] duration-200 sm:px-6 md:h-[76px] lg:px-7",
           scrolled
-            ? "border-white/[0.15] bg-[#080A0D]/90 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_18px_46px_-12px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.08)]"
-            : "border-white/[0.10] bg-[#0B0D11]/78 backdrop-blur-xl backdrop-saturate-150 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)]"
+            ? "border-white/[0.15] bg-[#080A0D]/96 md:bg-[#080A0D]/90 md:backdrop-blur-xl shadow-[0_12px_32px_-12px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)]"
+            : "border-white/[0.10] bg-[#0B0D11]/95 md:bg-[#0B0D11]/80 md:backdrop-blur-lg shadow-[0_10px_28px_-10px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)]"
         )}
       >
         {/* Top Specular Metallic Highlight + Subtle Electric-Lime Center Glint */}
@@ -241,7 +243,7 @@ export function Navbar() {
       {mobileOpen ? (
         <div
           id="mobile-nav-drawer"
-          className="mx-auto mt-2.5 max-w-[1640px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0A0D11]/96 p-5 backdrop-blur-2xl shadow-[0_28px_60px_-14px_rgba(0,0,0,0.96),inset_0_1px_0_rgba(255,255,255,0.08)] md:hidden"
+          className="mx-auto mt-2.5 max-w-[1640px] overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0A0D11]/98 p-5 shadow-[0_24px_48px_-14px_rgba(0,0,0,0.96),inset_0_1px_0_rgba(255,255,255,0.08)] md:hidden"
         >
           <nav aria-label={tA11y("mobileNavigation")} className="divide-y divide-white/[0.08]">
             {navItems.map((item, idx) => {

@@ -108,7 +108,7 @@ export function ProjectInquiryForm() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0D0F12]/95 p-6 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-xl sm:p-8 lg:p-9">
+    <div className="relative overflow-hidden rounded-2xl border border-white/[0.11] bg-[#0D0F12] p-4 shadow-lg sm:p-8 sm:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.07)] lg:p-9">
       {/* Subtle metallic & electric-lime top specular edge */}
       <div
         aria-hidden="true"
@@ -139,7 +139,7 @@ export function ProjectInquiryForm() {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-8">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6 sm:space-y-8">
           {/* Invisible honeypot for bots */}
           <div className="sr-only" aria-hidden="true">
             <label htmlFor="inquiry-website">Website</label>
@@ -163,7 +163,7 @@ export function ProjectInquiryForm() {
               <span className="text-xs text-[#7E828C]">{t("step01Hint")}</span>
             </div>
 
-            <div className="mt-3.5 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {serviceOptions.map((label) => {
                 const active = selectedServices.includes(label);
                 return (
@@ -173,9 +173,9 @@ export function ProjectInquiryForm() {
                     aria-pressed={active}
                     onClick={() => toggleService(label)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-[13px] font-medium transition-all duration-150 cursor-pointer",
+                      "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[13px] font-medium transition-colors duration-150 cursor-pointer sm:px-3.5",
                       active
-                        ? "border-[#BEFF46]/80 bg-[#BEFF46]/[0.14] text-[#BEFF46] shadow-[0_0_20px_-6px_rgba(190,255,70,0.55)]"
+                        ? "border-[#BEFF46]/80 bg-[#BEFF46]/[0.14] text-[#BEFF46]"
                         : "border-white/[0.09] bg-white/[0.025] text-[#C8CBD3] hover:border-white/[0.22] hover:bg-white/[0.05] hover:text-[#FFFFFF]"
                     )}
                   >
@@ -195,7 +195,7 @@ export function ProjectInquiryForm() {
               {t("step02Label")}
             </p>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
               <div>
                 <span className="mb-2 block text-xs font-medium text-[#A1A1AA]">
                   {t("budgetLabel")}
@@ -210,7 +210,7 @@ export function ProjectInquiryForm() {
                         aria-pressed={active}
                         onClick={() => setBudget(active ? "" : opt)}
                         className={cn(
-                          "rounded-lg border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                          "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                           active
                             ? "border-[#BEFF46]/80 bg-[#BEFF46]/[0.14] text-[#BEFF46]"
                             : "border-white/[0.09] bg-white/[0.025] text-[#C8CBD3] hover:border-white/[0.22] hover:text-[#FFFFFF]"
@@ -237,7 +237,7 @@ export function ProjectInquiryForm() {
                         aria-pressed={active}
                         onClick={() => setTimeline(active ? "" : opt)}
                         className={cn(
-                          "rounded-lg border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer",
+                          "rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                           active
                             ? "border-[#BEFF46]/80 bg-[#BEFF46]/[0.14] text-[#BEFF46]"
                             : "border-white/[0.09] bg-white/[0.025] text-[#C8CBD3] hover:border-white/[0.22] hover:text-[#FFFFFF]"
@@ -277,7 +277,7 @@ export function ProjectInquiryForm() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t("namePlaceholder")}
-                  className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 text-sm text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none"
+                  className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 text-base text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -297,7 +297,7 @@ export function ProjectInquiryForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t("emailPlaceholder")}
-                  className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 text-sm text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none"
+                  className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 text-base text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none sm:text-sm"
                 />
               </div>
             </div>
@@ -317,7 +317,7 @@ export function ProjectInquiryForm() {
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 placeholder={t("companyPlaceholder")}
-                className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 text-sm text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none"
+                className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 text-base text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none sm:text-sm"
               />
             </div>
 
@@ -336,13 +336,13 @@ export function ProjectInquiryForm() {
               <textarea
                 id="inquiry-message"
                 name="message"
-                rows={5}
+                rows={4}
                 maxLength={4000}
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t("messagePlaceholder")}
-                className="w-full resize-y rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 py-3 text-sm leading-relaxed text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none"
+                className="w-full resize-y rounded-xl border border-white/[0.1] bg-[#08090B] px-3.5 py-3 text-base leading-relaxed text-[#F5F5F5] placeholder:text-[#5C606B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none sm:text-sm"
               />
             </div>
           </div>
@@ -365,7 +365,7 @@ export function ProjectInquiryForm() {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="group inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#BEFF46] px-7 text-sm font-semibold text-[#08090A] shadow-[0_0_32px_-4px_rgba(190,255,70,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D0FF78] hover:shadow-[0_0_40px_-2px_rgba(190,255,70,0.65)] disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
+              className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#BEFF46] px-7 text-sm font-semibold text-[#08090A] shadow-[0_0_24px_-6px_rgba(190,255,70,0.45)] transition-colors duration-200 hover:bg-[#D0FF78] disabled:pointer-events-none disabled:opacity-60 cursor-pointer sm:w-auto"
             >
               {status === "submitting" ? (
                 <>

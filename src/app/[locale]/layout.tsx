@@ -142,24 +142,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
     >
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/images/hero-cinematic-mobile.avif"
-          type="image/avif"
-          media="(max-width: 767px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href="/images/hero-cinematic.avif"
-          type="image/avif"
-          media="(min-width: 768px)"
-          fetchPriority="high"
-        />
-      </head>
       <body
         suppressHydrationWarning
         className="min-h-screen bg-[#050608] font-sans text-[#F5F5F5] antialiased"

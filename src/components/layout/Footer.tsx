@@ -8,10 +8,14 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-[#060709]">
-      {/* Subtle atmospheric dark-obsidian & lime rim glow matching reference footer */}
+      {/* Subtle atmospheric dark-obsidian & lime rim glow (CSS radial-gradient, zero GPU blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-[12%] h-40 w-[340px] rounded-full bg-[#BEFF46]/[0.08] blur-[68px]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 36% 140% at 22% 0%, rgba(190, 255, 70, 0.08) 0%, transparent 70%)",
+        }}
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1640px] flex-col gap-5 px-5 py-8 sm:px-[4.5%] sm:py-9 lg:flex-row lg:items-center lg:justify-between">

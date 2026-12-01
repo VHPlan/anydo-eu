@@ -115,66 +115,61 @@ export function LanguageSwitcher({ className, compact = false }: LanguageSwitche
         />
       </button>
 
-      {/* Dark Smoked-Glass Animated Dropdown */}
-      <div
-        id={listboxId}
-        role="listbox"
-        aria-label={tA11y("languageSelector")}
-        aria-hidden={!open}
-        className={cn(
-          "absolute right-0 z-50 mt-2 w-[186px] origin-top-right overflow-hidden rounded-xl border border-white/[0.12] bg-[#0B0E12]/96 p-1.5 backdrop-blur-2xl shadow-[0_24px_56px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 motion-reduce:transition-none",
-          open
-            ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
-            : "pointer-events-none -translate-y-1.5 scale-95 opacity-0"
-        )}
-      >
-        {/* Subtle metallic top accent line */}
+      {/* Dark Smoked-Glass Dropdown (mounted only when open to avoid idle GPU layers) */}
+      {open ? (
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#BEFF46]/45 to-transparent"
-        />
+          id={listboxId}
+          role="listbox"
+          aria-label={tA11y("languageSelector")}
+          className="absolute right-0 z-50 mt-2 w-[186px] origin-top-right overflow-hidden rounded-xl border border-white/[0.12] bg-[#0B0E12]/98 p-1.5 shadow-[0_20px_44px_-12px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.08)] md:backdrop-blur-xl"
+        >
+          {/* Subtle metallic top accent line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#BEFF46]/45 to-transparent"
+          />
 
-        {SUPPORTED_LOCALES.map((locale) => {
-          const isActive = locale === currentLocale;
-          return (
-            <button
-              key={locale}
-              type="button"
-              role="option"
-              aria-selected={isActive}
-              tabIndex={open ? 0 : -1}
-              lang={locale}
-              onClick={() => handleSelect(locale)}
-              aria-label={`${siteConfig.localeLabels[locale]} — ${siteConfig.localeNames[locale]}`}
-              className={cn(
-                "flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 cursor-pointer",
-                isActive
-                  ? "bg-[#BEFF46]/[0.1] text-[#FFFFFF]"
-                  : "text-[#D4D6DE] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
-              )}
-            >
-              <span className="flex items-center gap-2.5">
-                <Image
-                  src={FLAG_ASSETS[locale]}
-                  alt=""
-                  width={18}
-                  height={12}
-                  unoptimized
-                  className="h-[12px] w-[18px] shrink-0 rounded-[2px] object-cover ring-1 ring-white/20"
-                />
-                <span className="text-[13px] font-medium">{siteConfig.localeNames[locale]}</span>
-                <span className="font-mono text-[11px] font-medium text-[#9A9AA3]">
-                  {siteConfig.localeLabels[locale]}
+          {SUPPORTED_LOCALES.map((locale) => {
+            const isActive = locale === currentLocale;
+            return (
+              <button
+                key={locale}
+                type="button"
+                role="option"
+                aria-selected={isActive}
+                lang={locale}
+                onClick={() => handleSelect(locale)}
+                aria-label={`${siteConfig.localeLabels[locale]} — ${siteConfig.localeNames[locale]}`}
+                className={cn(
+                  "flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-150 cursor-pointer",
+                  isActive
+                    ? "bg-[#BEFF46]/[0.1] text-[#FFFFFF]"
+                    : "text-[#D4D6DE] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
+                )}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Image
+                    src={FLAG_ASSETS[locale]}
+                    alt=""
+                    width={18}
+                    height={12}
+                    unoptimized
+                    className="h-[12px] w-[18px] shrink-0 rounded-[2px] object-cover ring-1 ring-white/20"
+                  />
+                  <span className="text-[13px] font-medium">{siteConfig.localeNames[locale]}</span>
+                  <span className="font-mono text-[11px] font-medium text-[#9A9AA3]">
+                    {siteConfig.localeLabels[locale]}
+                  </span>
                 </span>
-              </span>
 
-              {isActive ? (
-                <Check className="h-3.5 w-3.5 shrink-0 text-[#BEFF46]" aria-hidden="true" />
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
+                {isActive ? (
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#BEFF46]" aria-hidden="true" />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   );
 }
