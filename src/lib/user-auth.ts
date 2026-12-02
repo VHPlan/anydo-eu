@@ -159,7 +159,10 @@ export function getUserUiCookieOptions() {
 }
 
 export function encodeUserUiCookie(user: { name: string; email: string; role: UserRole }): string {
-  return encodeURIComponent(JSON.stringify({ name: user.name, email: user.email, role: user.role }));
+  return Buffer.from(
+    JSON.stringify({ name: user.name, email: user.email, role: user.role }),
+    "utf8",
+  ).toString("base64url");
 }
 
 async function readLocalUsers(): Promise<StoredUser[]> {

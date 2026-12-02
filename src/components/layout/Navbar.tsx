@@ -9,7 +9,6 @@ import { PROJECTS } from "@/config/projects";
 import { Logo } from "@/components/ui/Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { AuthModal, type AuthMode, type AuthUserSummary } from "./AuthModal";
-import { ProfileModal } from "./ProfileModal";
 import { cn } from "@/lib/utils";
 
 const ALL_NAV_ITEMS = [
@@ -40,7 +39,24 @@ const getUserServerSnapshot = () => "";
 function parseUserCookie(raw: string): AuthUserSummary | null {
   if (!raw) return null;
   try {
-    const parsed = JSON.parse(decodeURIComponent(raw)) as Partial<AuthUserSummary>;
+    let jsonText = "";
+    if (raw.includes("%")) {
+      // Legacy URL-encoded or double-encoded cookie fallback
+      let decoded = decodeURIComponent(raw);
+      if (decoded.startsWith("%7B") || decoded.startsWith("%7b")) {
+        decoded = decodeURIComponent(decoded);
+      }
+      jsonText = decoded;
+    } else {
+      // Standard base64url cookie
+      const base64 = raw.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+      const binary = atob(padded);
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      jsonText = new TextDecoder().decode(bytes);
+    }
+
+    const parsed = JSON.parse(jsonText) as Partial<AuthUserSummary>;
     if (typeof parsed.name === "string" && typeof parsed.email === "string") {
       return {
         name: parsed.name,
@@ -64,7 +80,6 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<AuthMode>("login");
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [userOverride, setUserOverride] = useState<AuthUserSummary | null | undefined>(undefined);
 
   const hasAdminCookie = useSyncExternalStore(
@@ -278,15 +293,14 @@ export function Navbar() {
 
           {currentUser ? (
             <div className="inline-flex h-10 items-center rounded-xl border border-white/[0.12] bg-white/[0.04] pr-1 text-[13px] text-[#E4E4E7] transition-colors hover:border-[#BEFF46]/45">
-              <button
-                type="button"
-                onClick={() => setProfileModalOpen(true)}
+              <NextLink
+                href="/profile"
                 title="Deschide profilul tău"
-                className="inline-flex h-full cursor-pointer items-center gap-2 pr-2 pl-3 transition-colors hover:text-[#BEFF46]"
+                className="inline-flex h-full items-center gap-2 pr-2 pl-3 transition-colors hover:text-[#BEFF46]"
               >
                 <User className="h-3.5 w-3.5 text-[#BEFF46]" aria-hidden="true" />
                 <span className="max-w-[120px] truncate font-medium">{currentUser.name}</span>
-              </button>
+              </NextLink>
               <button
                 type="button"
                 onClick={handleUserLogout}
@@ -430,17 +444,14 @@ export function Navbar() {
 
             {currentUser ? (
               <div className="flex items-center justify-between rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-sm">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    setProfileModalOpen(true);
-                  }}
-                  className="flex cursor-pointer items-center gap-2 font-medium text-[#F5F5F5] hover:text-[#BEFF46]"
+                <NextLink
+                  href="/profile"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 font-medium text-[#F5F5F5] hover:text-[#BEFF46]"
                 >
                   <User className="h-4 w-4 text-[#BEFF46]" aria-hidden="true" />
                   <span>{currentUser.name}</span>
-                </button>
+                </NextLink>
                 <button
                   type="button"
                   onClick={handleUserLogout}
@@ -481,18 +492,6 @@ export function Navbar() {
         onClose={() => setAuthModalOpen(false)}
         onSuccess={(user) => setUserOverride(user)}
       />
-
-      {currentUser ? (
-        <ProfileModal
-          key={profileModalOpen ? currentUser.email : "closed"}
-          open={profileModalOpen}
-          initialUser={currentUser}
-          showAdminShortcut={showAdminLink}
-          onClose={() => setProfileModalOpen(false)}
-          onUserUpdated={(updated) => setUserOverride(updated)}
-          onLogout={handleUserLogout}
-        />
-      ) : null}
     </header>
   );
 }
