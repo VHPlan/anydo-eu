@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { getAdminUiCookieOptions, isAdminAuthenticated } from "@/lib/admin-auth";
 import {
   buildAnalyticsSummary,
   listVisitorSessions,
@@ -25,11 +25,16 @@ export async function GET(request: NextRequest) {
   try {
     const { storageMode, sessions } = await listVisitorSessions(500);
     const summary = buildAnalyticsSummary(sessions, range, storageMode);
-    return NextResponse.json(summary, {
+    const response = NextResponse.json(summary, {
       headers: {
         "Cache-Control": "no-store, max-age=0",
       },
     });
+    response.cookies.set({
+      ...getAdminUiCookieOptions(),
+      value: "1",
+    });
+    return response;
   } catch (error) {
     console.error("[admin/analytics] error:", error);
     return NextResponse.json({ error: "Failed to load analytics" }, { status: 500 });

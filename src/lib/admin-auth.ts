@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
 export const ADMIN_SESSION_COOKIE = "anydo_admin_session";
+export const ADMIN_UI_COOKIE = "anydo_admin_ui";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function getAdminPassword(): string {
@@ -70,6 +71,17 @@ export function getAdminCookieOptions() {
   return {
     name: ADMIN_SESSION_COOKIE,
     httpOnly: true,
+    sameSite: "lax" as const,
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: SESSION_TTL_SECONDS,
+  };
+}
+
+export function getAdminUiCookieOptions() {
+  return {
+    name: ADMIN_UI_COOKIE,
+    httpOnly: false,
     sameSite: "lax" as const,
     secure: process.env.NODE_ENV === "production",
     path: "/",

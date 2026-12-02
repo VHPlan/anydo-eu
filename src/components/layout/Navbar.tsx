@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import NextLink from "next/link";
 import { ArrowUpRight, BarChart3, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -20,6 +20,12 @@ const ALL_NAV_ITEMS = [
 const NAV_ITEMS =
   PROJECTS.length > 0 ? ALL_NAV_ITEMS : ALL_NAV_ITEMS.filter((item) => item.key !== "work");
 
+const subscribeNoop = () => () => {};
+const getAdminCookieSnapshot = () =>
+  typeof document !== "undefined" &&
+  document.cookie.split("; ").some((entry) => entry === "anydo_admin_ui=1");
+const getAdminServerSnapshot = () => false;
+
 export function Navbar() {
   const t = useTranslations("nav");
   const tA11y = useTranslations("a11y");
@@ -28,6 +34,11 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const showAdminLink = useSyncExternalStore(
+    subscribeNoop,
+    getAdminCookieSnapshot,
+    getAdminServerSnapshot,
+  );
 
   const isHomePage = pathname === "/" || pathname === "";
   const navItems = NAV_ITEMS;
@@ -174,13 +185,15 @@ export function Navbar() {
         <div className="hidden md:flex md:items-center md:gap-2.5 lg:gap-3">
           <LanguageSwitcher />
 
-          <NextLink
-            href="/admin/analytics"
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.03] px-3 text-[13px] font-medium text-[#C8CBD3] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/60 hover:bg-white/[0.07] hover:text-[#BEFF46] active:scale-[0.98]"
-          >
-            <BarChart3 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Admin</span>
-          </NextLink>
+          {showAdminLink ? (
+            <NextLink
+              href="/admin/analytics"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.03] px-3 text-[13px] font-medium text-[#C8CBD3] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/60 hover:bg-white/[0.07] hover:text-[#BEFF46] active:scale-[0.98]"
+            >
+              <BarChart3 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Admin</span>
+            </NextLink>
+          ) : null}
 
           <span className="h-5 w-px bg-white/[0.12]" aria-hidden="true" />
 
@@ -290,14 +303,16 @@ export function Navbar() {
           </nav>
 
           <div className="mt-5 flex flex-col gap-2.5 pt-1">
-            <NextLink
-              href="/admin/analytics"
-              onClick={() => setMobileOpen(false)}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.03] px-6 text-sm font-medium text-[#C8CBD3] transition-colors hover:border-[#BEFF46]/60 hover:text-[#BEFF46]"
-            >
-              <BarChart3 className="h-4 w-4" aria-hidden="true" />
-              <span>Admin</span>
-            </NextLink>
+            {showAdminLink ? (
+              <NextLink
+                href="/admin/analytics"
+                onClick={() => setMobileOpen(false)}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.03] px-6 text-sm font-medium text-[#C8CBD3] transition-colors hover:border-[#BEFF46]/60 hover:text-[#BEFF46]"
+              >
+                <BarChart3 className="h-4 w-4" aria-hidden="true" />
+                <span>Admin</span>
+              </NextLink>
+            ) : null}
 
             <Link
               href="/request"

@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
   ADMIN_SESSION_COOKIE,
+  ADMIN_UI_COOKIE,
   createAdminSessionToken,
   getAdminCookieOptions,
+  getAdminUiCookieOptions,
   isAdminPasswordConfigured,
   verifyAdminPassword,
 } from "@/lib/admin-auth";
@@ -39,6 +41,10 @@ export async function POST(request: NextRequest) {
     ...getAdminCookieOptions(),
     value: token,
   });
+  response.cookies.set({
+    ...getAdminUiCookieOptions(),
+    value: "1",
+  });
 
   return response;
 }
@@ -49,6 +55,15 @@ export async function DELETE() {
     name: ADMIN_SESSION_COOKIE,
     value: "",
     httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+  response.cookies.set({
+    name: ADMIN_UI_COOKIE,
+    value: "",
+    httpOnly: false,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
