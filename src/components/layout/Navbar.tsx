@@ -3,8 +3,10 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import NextLink from "next/link";
 import { ArrowUpRight, BarChart3, FileText, LogIn, LogOut, User, UserPlus } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import type { AppLocale } from "@/config/site";
+import { getPanelTranslations } from "@/lib/panel-i18n";
 import { PROJECTS } from "@/config/projects";
 import { Logo } from "@/components/ui/Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -73,6 +75,8 @@ function parseUserCookie(raw: string): AuthUserSummary | null {
 export function Navbar() {
   const t = useTranslations("nav");
   const tA11y = useTranslations("a11y");
+  const locale = useLocale() as AppLocale;
+  const authT = getPanelTranslations(locale).auth;
   const pathname = usePathname();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -295,7 +299,7 @@ export function Navbar() {
             <div className="inline-flex h-10 items-center rounded-xl border border-white/[0.12] bg-white/[0.04] pr-1 text-[13px] text-[#E4E4E7] transition-colors hover:border-[#BEFF46]/45">
               <NextLink
                 href="/profile"
-                title="Deschide profilul tău"
+                title={authT.openProfile}
                 className="inline-flex h-full items-center gap-2 pr-2 pl-3 transition-colors hover:text-[#BEFF46]"
               >
                 <User className="h-3.5 w-3.5 text-[#BEFF46]" aria-hidden="true" />
@@ -304,7 +308,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleUserLogout}
-                title="Deconectare"
+                title={authT.logout}
                 className="cursor-pointer rounded-lg p-1.5 text-[#A1A1AA] transition-colors hover:bg-white/[0.08] hover:text-red-300"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
@@ -458,7 +462,7 @@ export function Navbar() {
                   className="inline-flex cursor-pointer items-center gap-1 text-xs text-red-300"
                 >
                   <LogOut className="h-3.5 w-3.5" />
-                  Ieșire
+                  {authT.logout}
                 </button>
               </div>
             ) : (
@@ -486,9 +490,10 @@ export function Navbar() {
       ) : null}
 
       <AuthModal
-        key={authModalOpen ? authModalMode : "closed"}
+        key={authModalOpen ? `${authModalMode}-${locale}` : "closed"}
         open={authModalOpen}
         initialMode={authModalMode}
+        locale={locale}
         onClose={() => setAuthModalOpen(false)}
         onSuccess={(user) => setUserOverride(user)}
       />

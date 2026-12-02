@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeOff, LogIn, UserPlus, X } from "lucide-react";
+import type { AppLocale } from "@/config/site";
+import { getPanelTranslations } from "@/lib/panel-i18n";
 
 export type AuthMode = "login" | "register";
 
@@ -14,11 +16,13 @@ export interface AuthUserSummary {
 interface AuthModalProps {
   open: boolean;
   initialMode: AuthMode;
+  locale: AppLocale;
   onClose: () => void;
   onSuccess: (user: AuthUserSummary) => void;
 }
 
-export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalProps) {
+export function AuthModal({ open, initialMode, locale, onClose, onSuccess }: AuthModalProps) {
+  const t = getPanelTranslations(locale).auth;
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -44,8 +48,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
     setLoading(true);
     try {
       const endpoint = mode === "register" ? "/api/auth/register" : "/api/auth/login";
-      const payload =
-        mode === "register" ? { name, email, password } : { email, password };
+      const payload = mode === "register" ? { name, email, password } : { email, password };
 
       const res = await fetch(endpoint, {
         method: "POST",
@@ -60,7 +63,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
       };
 
       if (!res.ok || !json.user) {
-        setError(json.error ?? "A apărut o eroare. Încearcă din nou.");
+        setError(json.error ?? t.genericError);
         return;
       }
 
@@ -70,7 +73,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
       onSuccess(json.user);
       onClose();
     } catch {
-      setError("Eroare de rețea. Încearcă din nou.");
+      setError(t.networkError);
     } finally {
       setLoading(false);
     }
@@ -104,13 +107,13 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
             </div>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#BEFF46]">
-                ANYDO Account
+                {t.accountEyebrow}
               </p>
               <h2
                 id="auth-modal-title"
                 className="font-display text-xl font-bold tracking-tight text-[#F5F5F5]"
               >
-                {mode === "register" ? "Creează cont" : "Autentificare"}
+                {mode === "register" ? t.createAccount : t.signIn}
               </h2>
             </div>
           </div>
@@ -118,7 +121,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
           <button
             type="button"
             onClick={onClose}
-            aria-label="Închide"
+            aria-label={t.close}
             className="cursor-pointer rounded-lg p-1.5 text-[#A1A1AA] transition-colors hover:bg-white/[0.06] hover:text-[#F5F5F5]"
           >
             <X className="h-5 w-5" />
@@ -139,7 +142,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
                 : "text-[#A1A1AA] hover:text-[#F5F5F5]"
             }`}
           >
-            Login
+            {t.loginTab}
           </button>
           <button
             type="button"
@@ -153,7 +156,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
                 : "text-[#A1A1AA] hover:text-[#F5F5F5]"
             }`}
           >
-            Register
+            {t.registerTab}
           </button>
         </div>
 
@@ -164,14 +167,14 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
                 htmlFor="auth-name"
                 className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
               >
-                Nume complet
+                {t.fullName}
               </label>
               <input
                 id="auth-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="ex. Andrei Popescu"
+                placeholder={t.fullNamePlaceholder}
                 required
                 minLength={2}
                 maxLength={80}
@@ -185,14 +188,14 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
               htmlFor="auth-email"
               className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
             >
-              Email
+              {t.email}
             </label>
             <input
               id="auth-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="nume@domeniu.ro"
+              placeholder={t.emailPlaceholder}
               autoComplete="email"
               required
               className="w-full rounded-xl border border-white/[0.1] bg-[#050608] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#52525B] focus:border-[#BEFF46]/70 focus:outline-none"
@@ -204,7 +207,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
               htmlFor="auth-password"
               className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
             >
-              Parolă
+              {t.password}
             </label>
             <div className="relative">
               <input
@@ -212,7 +215,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === "register" ? "Minim 8 caractere" : "••••••••"}
+                placeholder={mode === "register" ? t.passwordMinPlaceholder : "••••••••"}
                 autoComplete={mode === "register" ? "new-password" : "current-password"}
                 required
                 minLength={mode === "register" ? 8 : 1}
@@ -221,7 +224,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Ascunde parola" : "Arată parola"}
+                aria-label={showPassword ? t.hidePassword : t.showPassword}
                 className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#71717A] hover:text-[#F5F5F5]"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -243,11 +246,7 @@ export function AuthModal({ open, initialMode, onClose, onSuccess }: AuthModalPr
             disabled={loading}
             className="w-full cursor-pointer rounded-xl bg-[#BEFF46] px-4 py-3 text-sm font-semibold text-[#050608] shadow-[0_0_24px_-4px_rgba(190,255,70,0.45)] transition-all hover:bg-[#D0FF78] disabled:opacity-50"
           >
-            {loading
-              ? "Se procesează..."
-              : mode === "register"
-                ? "Creează cont"
-                : "Intră în cont"}
+            {loading ? t.processing : mode === "register" ? t.submitRegister : t.submitLogin}
           </button>
         </form>
       </div>

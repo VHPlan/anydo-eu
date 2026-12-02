@@ -22,7 +22,9 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
-import type { ProjectStatus, StoredInquiry, StudioProject } from "@/lib/studio-projects";
+import type { AppLocale } from "@/config/site";
+import { getPanelTranslations, toDateLocale } from "@/lib/panel-i18n";
+import type { StoredInquiry, StudioProject } from "@/lib/studio-projects";
 import type { PublicUser } from "@/lib/user-auth";
 
 interface ProfilePageClientProps {
@@ -30,16 +32,8 @@ interface ProfilePageClientProps {
   projects: StudioProject[];
   inquiries: StoredInquiry[];
   isAdmin: boolean;
-  locale: string;
+  locale: AppLocale;
 }
-
-const STATUS_LABELS: Record<ProjectStatus, string> = {
-  lead: "Lead",
-  in_progress: "În lucru",
-  review: "Review",
-  completed: "Finalizat",
-  paused: "Pauză",
-};
 
 function getInitials(name: string): string {
   return (
@@ -52,9 +46,9 @@ function getInitials(name: string): string {
   );
 }
 
-function formatDate(ts: number): string {
+function formatDate(ts: number, dateLocale: string): string {
   try {
-    return new Intl.DateTimeFormat("ro-RO", {
+    return new Intl.DateTimeFormat(dateLocale, {
       day: "2-digit",
       month: "long",
       year: "numeric",
@@ -64,9 +58,9 @@ function formatDate(ts: number): string {
   }
 }
 
-function formatDateTime(ts: number): string {
+function formatDateTime(ts: number, dateLocale: string): string {
   try {
-    return new Intl.DateTimeFormat("ro-RO", {
+    return new Intl.DateTimeFormat(dateLocale, {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -86,8 +80,13 @@ export function ProfilePageClient({
   locale,
 }: ProfilePageClientProps) {
   const router = useRouter();
+  const tr = getPanelTranslations(locale);
+  const t = tr.profile;
+  const statusLabels = tr.studio.statusLabels;
+  const dateLocale = toDateLocale(locale);
   const homeHref = `/${locale}`;
   const requestHref = `/${locale}/request`;
+
   const [user, setUser] = useState<PublicUser>(initialUser);
   const [nameInput, setNameInput] = useState(initialUser.name);
   const [savingName, setSavingName] = useState(false);
@@ -132,13 +131,13 @@ export function ProfilePageClient({
       });
       const json = (await res.json()) as { ok?: boolean; user?: PublicUser; error?: string };
       if (!res.ok || !json.user) {
-        setNameFeedback({ type: "err", text: json.error ?? "Nu s-a putut actualiza numele." });
+        setNameFeedback({ type: "err", text: json.error ?? t.nameUpdateError });
         return;
       }
       setUser(json.user);
-      setNameFeedback({ type: "ok", text: "Numele a fost actualizat cu succes." });
+      setNameFeedback({ type: "ok", text: t.nameUpdated });
     } catch {
-      setNameFeedback({ type: "err", text: "Eroare de rețea. Încearcă din nou." });
+      setNameFeedback({ type: "err", text: t.networkError });
     } finally {
       setSavingName(false);
     }
@@ -156,14 +155,14 @@ export function ProfilePageClient({
       });
       const json = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok) {
-        setPassFeedback({ type: "err", text: json.error ?? "Eroare la schimbarea parolei." });
+        setPassFeedback({ type: "err", text: json.error ?? t.passwordUpdateError });
         return;
       }
       setCurrentPassword("");
       setNewPassword("");
-      setPassFeedback({ type: "ok", text: "Parola a fost actualizată cu succes." });
+      setPassFeedback({ type: "ok", text: t.passwordUpdated });
     } catch {
-      setPassFeedback({ type: "err", text: "Eroare de rețea. Încearcă din nou." });
+      setPassFeedback({ type: "err", text: t.networkError });
     } finally {
       setSavingPassword(false);
     }
@@ -177,7 +176,6 @@ export function ProfilePageClient({
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#050608] text-[#F5F5F5]">
-      {/* Ambient Atmospheric Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_65%_55%_at_50%_-12%,rgba(190,255,70,0.10),transparent)]"
@@ -192,7 +190,7 @@ export function ProfilePageClient({
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#D4D4D8] transition-colors hover:border-white/[0.2] hover:text-[#FFFFFF]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Înapoi la site</span>
+              <span>{t.backToSite}</span>
             </Link>
             <span className="hidden h-4 w-px bg-white/[0.12] sm:inline-block" />
             <Link
@@ -210,7 +208,7 @@ export function ProfilePageClient({
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#BEFF46]/35 bg-[#BEFF46]/10 px-3 py-1.5 text-xs font-semibold text-[#BEFF46] transition-all hover:bg-[#BEFF46]/20"
               >
                 <BarChart3 className="h-3.5 w-3.5" />
-                <span>Admin Panel</span>
+                <span>{t.adminPanel}</span>
               </Link>
             )}
             <button
@@ -219,7 +217,7 @@ export function ProfilePageClient({
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-red-500/40 hover:text-red-300"
             >
               <LogOut className="h-3.5 w-3.5" />
-              <span>Deconectare</span>
+              <span>{t.logout}</span>
             </button>
           </div>
         </div>
@@ -239,13 +237,9 @@ export function ProfilePageClient({
 
           <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="flex items-center gap-5">
-              {/* Glowing Avatar */}
               <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-[#BEFF46]/40 bg-[#BEFF46]/[0.12] font-display text-2xl font-bold text-[#BEFF46] shadow-[0_0_32px_-8px_rgba(190,255,70,0.5)]">
                 {getInitials(user.name)}
-                <span
-                  title="Cont activ"
-                  className="absolute -right-1 -bottom-1 h-4 w-4 rounded-full border-2 border-[#0A0C10] bg-[#BEFF46]"
-                />
+                <span className="absolute -right-1 -bottom-1 h-4 w-4 rounded-full border-2 border-[#0A0C10] bg-[#BEFF46]" />
               </div>
 
               <div>
@@ -265,7 +259,7 @@ export function ProfilePageClient({
                     ) : (
                       <Sparkles className="h-3 w-3" />
                     )}
-                    {user.role === "admin" ? "Administrator" : "Membru ANYDO"}
+                    {user.role === "admin" ? t.roleAdmin : t.roleMember}
                   </span>
                 </div>
 
@@ -277,47 +271,45 @@ export function ProfilePageClient({
                 <div className="mt-3 flex flex-wrap gap-3 font-mono text-[11px] text-[#71717A]">
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.025] px-2.5 py-1">
                     <Calendar className="h-3 w-3 text-[#A1A1AA]" />
-                    Membru din {formatDate(user.createdAt)}
+                    {t.memberSince} {formatDate(user.createdAt, dateLocale)}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.06] bg-white/[0.025] px-2.5 py-1">
                     <Clock className="h-3 w-3 text-[#A1A1AA]" />
-                    Ultimul login: {formatDateTime(user.lastLoginAt)}
+                    {t.lastLogin}: {formatDateTime(user.lastLoginAt, dateLocale)}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Quick CTA */}
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href={requestHref}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#BEFF46] px-5 py-3 text-xs font-semibold text-[#050608] shadow-[0_0_26px_-6px_rgba(190,255,70,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#D0FF78]"
               >
-                <span>Trimite un proiect nou</span>
+                <span>{t.newProjectCta}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
-          {/* Mini Stats Bar */}
           <div className="relative mt-7 grid grid-cols-1 gap-3 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/[0.06] bg-[#07080A]/80 p-4">
-              <span className="text-xs text-[#A1A1AA]">Proiecte asociate</span>
+              <span className="text-xs text-[#A1A1AA]">{t.associatedProjects}</span>
               <p className="mt-1 font-display text-2xl font-bold text-[#F5F5F5]">
                 {projects.length}
               </p>
             </div>
             <div className="rounded-2xl border border-white/[0.06] bg-[#07080A]/80 p-4">
-              <span className="text-xs text-[#A1A1AA]">Cereri trimise</span>
+              <span className="text-xs text-[#A1A1AA]">{t.sentInquiries}</span>
               <p className="mt-1 font-display text-2xl font-bold text-[#F5F5F5]">
                 {inquiries.length}
               </p>
             </div>
             <div className="rounded-2xl border border-white/[0.06] bg-[#07080A]/80 p-4">
-              <span className="text-xs text-[#A1A1AA]">Status cont</span>
+              <span className="text-xs text-[#A1A1AA]">{t.accountStatus}</span>
               <p className="mt-1 flex items-center gap-2 font-display text-xl font-bold text-[#BEFF46]">
                 <CheckCircle2 className="h-5 w-5" />
-                Activ & Verificat
+                {t.activeVerified}
               </p>
             </div>
           </div>
@@ -325,37 +317,32 @@ export function ProfilePageClient({
 
         {/* Main 2-Column Content */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Column: Projects & Inquiries */}
           <div className="space-y-6 lg:col-span-7">
             {/* Projects Card */}
             <section className="rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-6 shadow-lg">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#BEFF46]/25 bg-[#BEFF46]/[0.08] text-[#BEFF46]">
-                    <Briefcase className="h-4 w-4" />
-                  </div>
-                  <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-                    Proiectele tale ({projects.length})
-                  </h2>
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#BEFF46]/25 bg-[#BEFF46]/[0.08] text-[#BEFF46]">
+                  <Briefcase className="h-4 w-4" />
                 </div>
+                <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
+                  {t.yourProjects} ({projects.length})
+                </h2>
               </div>
 
               {projects.length === 0 ? (
                 <div className="mt-5 rounded-xl border border-dashed border-white/[0.1] bg-[#07080A] p-7 text-center">
-                  <p className="text-sm text-[#A1A1AA]">
-                    Nu ai încă proiecte active asociate cu acest cont.
-                  </p>
+                  <p className="text-sm text-[#A1A1AA]">{t.noProjectsYet}</p>
                   <Link
                     href={requestHref}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#BEFF46] hover:underline"
                   >
-                    Pornește un proiect cu ANYDO <ArrowUpRight className="h-3.5 w-3.5" />
+                    {t.startProjectLink} <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               ) : (
                 <div className="mt-5 space-y-3.5">
                   {projects.map((p) => {
-                    const doneTasks = p.tasks.filter((t) => t.done).length;
+                    const doneTasks = p.tasks.filter((task) => task.done).length;
                     return (
                       <div
                         key={p.id}
@@ -366,12 +353,15 @@ export function ProfilePageClient({
                             {p.name}
                           </h3>
                           <span className="rounded-full border border-[#BEFF46]/30 bg-[#BEFF46]/10 px-2.5 py-0.5 font-mono text-[10px] text-[#BEFF46]">
-                            {STATUS_LABELS[p.status]}
+                            {statusLabels[p.status]}
                           </span>
                         </div>
                         <div className="mt-3 flex items-center justify-between text-xs text-[#A1A1AA]">
                           <span>
-                            Progres{p.tasks.length > 0 ? ` · ${doneTasks}/${p.tasks.length} task-uri` : ""}
+                            {t.progress}
+                            {p.tasks.length > 0
+                              ? ` · ${doneTasks}/${p.tasks.length} ${t.tasksLabel}`
+                              : ""}
                           </span>
                           <span className="font-mono font-semibold text-[#BEFF46]">
                             {p.progress}%
@@ -397,13 +387,13 @@ export function ProfilePageClient({
                   <Inbox className="h-4 w-4" />
                 </div>
                 <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-                  Cererile tale ({inquiries.length})
+                  {t.yourInquiries} ({inquiries.length})
                 </h2>
               </div>
 
               {inquiries.length === 0 ? (
                 <p className="mt-4 text-xs text-[#71717A]">
-                  Nu ai trimis încă solicitări din formularul de proiect cu emailul{" "}
+                  {t.noInquiriesPrefix}{" "}
                   <span className="font-mono text-[#A1A1AA]">{user.email}</span>.
                 </p>
               ) : (
@@ -415,10 +405,10 @@ export function ProfilePageClient({
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-medium text-[#F5F5F5]">
-                          {inq.services.join(", ") || "Solicitare proiect"}
+                          {inq.services.join(", ") || t.projectRequestFallback}
                         </span>
                         <span className="font-mono text-[11px] text-[#71717A]">
-                          {formatDateTime(inq.createdAt)}
+                          {formatDateTime(inq.createdAt, dateLocale)}
                         </span>
                       </div>
                       <p className="mt-2 line-clamp-3 leading-relaxed text-[#A1A1AA]">
@@ -431,7 +421,6 @@ export function ProfilePageClient({
             </section>
           </div>
 
-          {/* Right Column: Settings & Security */}
           <div className="space-y-6 lg:col-span-5">
             {/* Edit Profile Details */}
             <section className="rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-6 shadow-lg">
@@ -440,7 +429,7 @@ export function ProfilePageClient({
                   <User className="h-4 w-4" />
                 </div>
                 <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-                  Setări Profil
+                  {t.profileSettings}
                 </h2>
               </div>
 
@@ -450,7 +439,7 @@ export function ProfilePageClient({
                     htmlFor="profile-name"
                     className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
                   >
-                    Nume complet
+                    {t.fullName}
                   </label>
                   <input
                     id="profile-name"
@@ -466,7 +455,7 @@ export function ProfilePageClient({
 
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-[#A1A1AA]">
-                    Adresă email
+                    {t.emailAddress}
                   </label>
                   <input
                     type="email"
@@ -494,7 +483,7 @@ export function ProfilePageClient({
                   className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#BEFF46] px-4 py-2.5 text-xs font-semibold text-[#050608] transition-all hover:bg-[#D0FF78] disabled:opacity-50"
                 >
                   <Check className="h-4 w-4" />
-                  {savingName ? "Se salvează..." : "Salvează numele"}
+                  {savingName ? t.saving : t.saveName}
                 </button>
               </form>
             </section>
@@ -506,7 +495,7 @@ export function ProfilePageClient({
                   <KeyRound className="h-4 w-4" />
                 </div>
                 <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-                  Securitate & Parolă
+                  {t.securityPassword}
                 </h2>
               </div>
 
@@ -516,7 +505,7 @@ export function ProfilePageClient({
                     htmlFor="current-pass"
                     className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
                   >
-                    Parola curentă
+                    {t.currentPassword}
                   </label>
                   <div className="relative">
                     <input
@@ -546,7 +535,7 @@ export function ProfilePageClient({
                     htmlFor="new-pass"
                     className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
                   >
-                    Parolă nouă (minim 8 caractere)
+                    {t.newPasswordLabel}
                   </label>
                   <div className="relative">
                     <input
@@ -585,7 +574,7 @@ export function ProfilePageClient({
                   disabled={savingPassword}
                   className="w-full cursor-pointer rounded-xl border border-[#BEFF46]/40 bg-[#BEFF46]/10 px-4 py-2.5 text-xs font-semibold text-[#BEFF46] transition-all hover:bg-[#BEFF46]/20 disabled:opacity-50"
                 >
-                  {savingPassword ? "Se actualizează..." : "Actualizează parola"}
+                  {savingPassword ? t.updating : t.updatePassword}
                 </button>
               </form>
             </section>
