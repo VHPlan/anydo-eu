@@ -46,6 +46,18 @@ export interface PageSummary {
   views: number;
 }
 
+export interface TimelineBucket {
+  label: string;
+  visits: number;
+  avgDurationSeconds: number;
+}
+
+export interface BreakdownItem {
+  name: string;
+  visits: number;
+  percentage: number;
+}
+
 export interface AnalyticsSummary {
   storageMode: StorageMode;
   range: AnalyticsRange;
@@ -54,8 +66,13 @@ export interface AnalyticsSummary {
   activeNow: number;
   avgDurationSeconds: number;
   totalDurationSeconds: number;
+  avgPagesPerSession: number;
   uniqueCountries: number;
+  timeline: TimelineBucket[];
   countries: CountrySummary[];
+  devices: BreakdownItem[];
+  browsers: BreakdownItem[];
+  referrers: BreakdownItem[];
   topPages: PageSummary[];
   sessions: VisitorSession[];
 }
@@ -388,6 +405,10 @@ export function buildAnalyticsSummary(
 
   const countryMap = new Map<string, { visits: number; totalDuration: number }>();
   const pageMap = new Map<string, number>();
+  const deviceMap = new Map<string, number>();
+  const browserMap = new Map<string, number>();
+  const referrerMap = new Map<string, number>();
+  let totalPagesSum = 0;
 
   for (const session of filtered) {
     const entry = countryMap.get(session.country) ?? { visits: 0, totalDuration: 0 };
@@ -396,10 +417,66 @@ export function buildAnalyticsSummary(
     countryMap.set(session.country, entry);
 
     const uniquePages = session.pages.length > 0 ? session.pages : [session.path];
+    totalPagesSum += uniquePages.length;
     for (const p of uniquePages) {
       pageMap.set(p, (pageMap.get(p) ?? 0) + 1);
     }
+
+    deviceMap.set(session.device, (deviceMap.get(session.device) ?? 0) + 1);
+    browserMap.set(session.browser, (browserMap.get(session.browser) ?? 0) + 1);
+    const refKey = session.referrer ?? "Direct";
+    referrerMap.set(refKey, (referrerMap.get(refKey) ?? 0) + 1);
   }
+
+  const toBreakdown = (map: Map<string, number>, maxItems = 8): BreakdownItem[] =>
+    Array.from(map.entries())
+      .map(([name, visits]) => ({
+        name,
+        visits,
+        percentage: totalVisits > 0 ? Math.round((visits / totalVisits) * 100) : 0,
+      }))
+      .sort((a, b) => b.visits - a.visits)
+      .slice(0, maxItems);
+
+  const buildTimeline = (): TimelineBucket[] => {
+    const hourMs = 60 * 60 * 1000;
+    const dayMs = 24 * hourMs;
+    const bucketCount = range === "24h" ? 24 : range === "7d" ? 7 : range === "30d" ? 30 : 14;
+    const stepMs = range === "24h" ? hourMs : dayMs;
+    const endAligned =
+      range === "24h"
+        ? Math.floor(nowMs / hourMs) * hourMs + hourMs
+        : Math.floor(nowMs / dayMs) * dayMs + dayMs;
+    const startAligned = endAligned - bucketCount * stepMs;
+
+    const buckets: Array<{ label: string; visits: number; totalDuration: number }> = [];
+    for (let i = 0; i < bucketCount; i++) {
+      const bucketStart = startAligned + i * stepMs;
+      const d = new Date(bucketStart);
+      const label =
+        range === "24h"
+          ? `${String(d.getUTCHours()).padStart(2, "0")}:00`
+          : `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+      buckets.push({ label, visits: 0, totalDuration: 0 });
+    }
+
+    for (const s of filtered) {
+      const idx = Math.floor((s.startedAt - startAligned) / stepMs);
+      if (idx >= 0 && idx < bucketCount) {
+        const target = buckets[idx];
+        if (target) {
+          target.visits += 1;
+          target.totalDuration += s.durationSeconds;
+        }
+      }
+    }
+
+    return buckets.map((b) => ({
+      label: b.label,
+      visits: b.visits,
+      avgDurationSeconds: b.visits > 0 ? Math.round(b.totalDuration / b.visits) : 0,
+    }));
+  };
 
   const countries: CountrySummary[] = Array.from(countryMap.entries())
     .map(([country, data]) => ({
@@ -423,8 +500,13 @@ export function buildAnalyticsSummary(
     activeNow,
     avgDurationSeconds,
     totalDurationSeconds,
+    avgPagesPerSession: totalVisits > 0 ? Number((totalPagesSum / totalVisits).toFixed(1)) : 0,
     uniqueCountries: countries.filter((c) => c.country !== "UNKNOWN").length,
+    timeline: buildTimeline(),
     countries,
+    devices: toBreakdown(deviceMap, 4),
+    browsers: toBreakdown(browserMap, 6),
+    referrers: toBreakdown(referrerMap, 8),
     topPages,
     sessions: filtered,
   };

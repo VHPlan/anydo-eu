@@ -1,24 +1,33 @@
 "use client";
 
-import { useCallback, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   Activity,
   ArrowLeft,
   Clock,
+  Download,
+  Eye,
+  EyeOff,
   Globe,
   Laptop,
+  Layers,
   Lock,
   LogOut,
+  Radio,
   RefreshCw,
+  Search,
   Smartphone,
   Tablet,
+  TrendingUp,
   Users,
+  X,
 } from "lucide-react";
 import type {
   AnalyticsRange,
   AnalyticsSummary,
   DeviceType,
+  TimelineBucket,
 } from "@/lib/visitor-analytics";
 
 interface AnalyticsDashboardProps {
@@ -28,7 +37,7 @@ interface AnalyticsDashboardProps {
 }
 
 const RANGES: Array<{ value: AnalyticsRange; label: string }> = [
-  { value: "24h", label: "Ultimele 24h" },
+  { value: "24h", label: "24h" },
   { value: "7d", label: "7 zile" },
   { value: "30d", label: "30 zile" },
   { value: "all", label: "Tot" },
@@ -45,6 +54,17 @@ function formatDuration(totalSeconds: number): string {
   const hours = Math.floor(minutes / 60);
   const remMin = minutes % 60;
   return `${hours}h ${remMin}m`;
+}
+
+function formatRelativeTime(timestampMs: number, referenceNowMs: number): string {
+  const diffSec = Math.max(0, Math.floor((referenceNowMs - timestampMs) / 1000));
+  if (diffSec < 60) return "chiar acum";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `acum ${diffMin} min`;
+  const diffHours = Math.floor(diffMin / 60);
+  if (diffHours < 24) return `acum ${diffHours} h`;
+  const diffDays = Math.floor(diffHours / 24);
+  return `acum ${diffDays} z`;
 }
 
 function countryCodeToFlag(code: string): string {
@@ -66,10 +86,174 @@ function formatDateTime(timestampMs: number): string {
   }
 }
 
-function DeviceIcon({ device }: { device: DeviceType }) {
-  if (device === "Mobile") return <Smartphone className="h-3.5 w-3.5 text-[#A1A1AA]" />;
-  if (device === "Tablet") return <Tablet className="h-3.5 w-3.5 text-[#A1A1AA]" />;
-  return <Laptop className="h-3.5 w-3.5 text-[#A1A1AA]" />;
+function DeviceIcon({ device, className = "h-3.5 w-3.5" }: { device: DeviceType; className?: string }) {
+  if (device === "Mobile") return <Smartphone className={className} />;
+  if (device === "Tablet") return <Tablet className={className} />;
+  return <Laptop className={className} />;
+}
+
+function TrafficChart({ timeline }: { timeline: TimelineBucket[] }) {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  if (timeline.length === 0) {
+    return (
+      <div className="flex h-48 items-center justify-center text-sm text-[#71717A]">
+        Nu există încă date pentru grafic.
+      </div>
+    );
+  }
+
+  const maxVisits = Math.max(1, ...timeline.map((b) => b.visits));
+  const width = 920;
+  const height = 180;
+  const padX = 12;
+  const padTop = 18;
+  const padBottom = 10;
+  const usableW = width - padX * 2;
+  const usableH = height - padTop - padBottom;
+
+  const points = timeline.map((b, i) => {
+    const x =
+      timeline.length === 1
+        ? width / 2
+        : padX + (i / (timeline.length - 1)) * usableW;
+    const y = padTop + usableH - (b.visits / maxVisits) * usableH;
+    return { x, y, ...b };
+  });
+
+  const linePath = points
+    .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(" ");
+
+  const first = points[0];
+  const last = points[points.length - 1];
+  const areaPath =
+    first && last
+      ? `${linePath} L ${last.x.toFixed(1)} ${(padTop + usableH).toFixed(1)} L ${first.x.toFixed(1)} ${(padTop + usableH).toFixed(1)} Z`
+      : "";
+
+  const hovered = hoveredIdx !== null ? points[hoveredIdx] : null;
+  const labelStep = timeline.length > 16 ? 4 : timeline.length > 10 ? 2 : 1;
+
+  return (
+    <div className="relative">
+      <div className="mb-3 flex min-h-[24px] items-center justify-between text-xs">
+        {hovered ? (
+          <div className="flex flex-wrap items-center gap-3 font-mono">
+            <span className="rounded-md border border-white/[0.1] bg-white/[0.04] px-2 py-0.5 text-[#E4E4E7]">
+              {hovered.label}
+            </span>
+            <span className="font-semibold text-[#BEFF46]">
+              {hovered.visits} {hovered.visits === 1 ? "vizită" : "vizite"}
+            </span>
+            <span className="text-[#A1A1AA]">
+              medie {formatDuration(hovered.avgDurationSeconds)}
+            </span>
+          </div>
+        ) : (
+          <span className="text-[#71717A]">
+            Mișcă cursorul peste grafic pentru detalii pe interval
+          </span>
+        )}
+        <span className="font-mono text-[11px] text-[#71717A]">Max: {maxVisits}</span>
+      </div>
+
+      <div className="relative w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#07080A] px-2 pt-3 pb-2">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="h-44 w-full"
+          preserveAspectRatio="none"
+          onMouseLeave={() => setHoveredIdx(null)}
+        >
+          <defs>
+            <linearGradient id="anydoAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#BEFF46" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#BEFF46" stopOpacity="0.0" />
+            </linearGradient>
+          </defs>
+
+          {/* Horizontal Grid Lines */}
+          {[0.25, 0.5, 0.75, 1].map((ratio) => {
+            const y = padTop + usableH * (1 - ratio);
+            return (
+              <line
+                key={ratio}
+                x1={padX}
+                y1={y}
+                x2={width - padX}
+                y2={y}
+                stroke="rgba(255,255,255,0.06)"
+                strokeDasharray="3 4"
+              />
+            );
+          })}
+
+          {areaPath && <path d={areaPath} fill="url(#anydoAreaGrad)" />}
+          {linePath && (
+            <path
+              d={linePath}
+              fill="none"
+              stroke="#BEFF46"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+          )}
+
+          {/* Hover guide line */}
+          {hovered && (
+            <line
+              x1={hovered.x}
+              y1={padTop}
+              x2={hovered.x}
+              y2={padTop + usableH}
+              stroke="rgba(190,255,70,0.4)"
+              strokeDasharray="3 3"
+            />
+          )}
+
+          {/* Data dots + invisible hit zones */}
+          {points.map((p, idx) => {
+            const isHovered = hoveredIdx === idx;
+            const colW = usableW / Math.max(1, points.length);
+            return (
+              <g key={`${p.label}-${idx}`}>
+                {(p.visits > 0 || isHovered) && (
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r={isHovered ? 5 : 3}
+                    fill={isHovered ? "#FFFFFF" : "#BEFF46"}
+                    stroke="#050608"
+                    strokeWidth="1.5"
+                  />
+                )}
+                <rect
+                  x={Math.max(0, p.x - colW / 2)}
+                  y={0}
+                  width={Math.max(12, colW)}
+                  height={height}
+                  fill="transparent"
+                  className="cursor-crosshair"
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                />
+              </g>
+            );
+          })}
+        </svg>
+
+        <div className="mt-1 flex justify-between px-2 font-mono text-[10px] text-[#71717A]">
+          {timeline.map((b, idx) =>
+            idx % labelStep === 0 || idx === timeline.length - 1 ? (
+              <span key={`${b.label}-${idx}`}>{b.label}</span>
+            ) : (
+              <span key={`${b.label}-${idx}`} className="hidden" />
+            ),
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function AnalyticsDashboard({
@@ -79,6 +263,7 @@ export function AnalyticsDashboard({
 }: AnalyticsDashboardProps) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(false);
 
@@ -86,6 +271,13 @@ export function AnalyticsDashboard({
   const [data, setData] = useState<AnalyticsSummary | null>(initialData);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
+  const [autoRefresh, setAutoRefresh] = useState(true);
+
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
+  const [liveOnly, setLiveOnly] = useState(false);
+  const [rightPanelTab, setRightPanelTab] = useState<"pages" | "referrers">("pages");
+  const [visibleCount, setVisibleCount] = useState(25);
 
   const regionNames = useMemo(() => {
     try {
@@ -103,8 +295,8 @@ export function AnalyticsDashboard({
     [regionNames],
   );
 
-  const loadAnalytics = useCallback(async (selectedRange: AnalyticsRange) => {
-    setLoading(true);
+  const loadAnalytics = useCallback(async (selectedRange: AnalyticsRange, silent = false) => {
+    if (!silent) setLoading(true);
     setFetchError(null);
     try {
       const res = await fetch(`/api/admin/analytics?range=${selectedRange}`, {
@@ -121,11 +313,21 @@ export function AnalyticsDashboard({
       const json = (await res.json()) as AnalyticsSummary;
       setData(json);
     } catch {
-      setFetchError("Nu s-au putut încărca datele. Încearcă din nou.");
+      if (!silent) setFetchError("Nu s-au putut încărca datele. Încearcă din nou.");
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!authenticated || !autoRefresh) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void loadAnalytics(range, true);
+      }
+    }, 15_000);
+    return () => window.clearInterval(id);
+  }, [authenticated, autoRefresh, range, loadAnalytics]);
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
@@ -140,13 +342,13 @@ export function AnalyticsDashboard({
 
       if (res.status === 503) {
         setAuthError(
-          "Parola admin nu este configurată. Adaugă ADMIN_ANALYTICS_PASSWORD în .env.local sau Vercel.",
+          "Parola admin nu este configurată. Adaugă ADMIN_ANALYTICS_PASSWORD în Vercel Environment Variables.",
         );
         return;
       }
 
       if (!res.ok) {
-        setAuthError("Parolă incorectă.");
+        setAuthError("Parolă incorectă. Încearcă din nou.");
         return;
       }
 
@@ -168,32 +370,105 @@ export function AnalyticsDashboard({
 
   const handleRangeChange = async (nextRange: AnalyticsRange) => {
     setRange(nextRange);
+    setVisibleCount(25);
     await loadAnalytics(nextRange);
+  };
+
+  const referenceNowMs = data?.generatedAt ?? 0;
+
+  const filteredSessions = useMemo(() => {
+    if (!data) return [];
+    const q = searchQuery.trim().toLowerCase();
+    return data.sessions.filter((s) => {
+      if (selectedCountry && s.country !== selectedCountry) return false;
+      if (liveOnly && referenceNowMs - s.lastSeenAt > 2 * 60 * 1000) return false;
+      if (!q) return true;
+      const countryName = getCountryName(s.country).toLowerCase();
+      return (
+        countryName.includes(q) ||
+        s.country.toLowerCase().includes(q) ||
+        (s.city?.toLowerCase().includes(q) ?? false) ||
+        s.path.toLowerCase().includes(q) ||
+        s.pages.some((p) => p.toLowerCase().includes(q)) ||
+        s.browser.toLowerCase().includes(q) ||
+        s.os.toLowerCase().includes(q) ||
+        (s.referrer?.toLowerCase().includes(q) ?? "direct".includes(q))
+      );
+    });
+  }, [data, searchQuery, selectedCountry, liveOnly, referenceNowMs, getCountryName]);
+
+  const handleExportCsv = () => {
+    if (filteredSessions.length === 0) return;
+    const headers = [
+      "Data",
+      "Tara",
+      "Oras",
+      "Durata (sec)",
+      "Durata",
+      "Pagini",
+      "Dispozitiv",
+      "Browser",
+      "OS",
+      "Sursa",
+    ];
+    const escapeCell = (val: string) => `"${val.replace(/"/g, '""')}"`;
+    const rows = filteredSessions.map((s) => [
+      new Date(s.startedAt).toISOString(),
+      getCountryName(s.country),
+      s.city ?? "",
+      String(s.durationSeconds),
+      formatDuration(s.durationSeconds),
+      (s.pages.length > 0 ? s.pages : [s.path]).join(" | "),
+      s.device,
+      s.browser,
+      s.os,
+      s.referrer ?? "Direct",
+    ]);
+    const csv = [headers, ...rows].map((r) => r.map(escapeCell).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `anydo-visitors-${range}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050608] px-4 py-12">
-        <div className="w-full max-w-md rounded-2xl border border-[#26282A] bg-[#111214] p-8 shadow-2xl">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#26282A] bg-[#18191B] text-[#BEFF46]">
-              <Lock className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#BEFF46]">
-                ANYDO Admin
-              </p>
-              <h1 className="font-display text-xl font-semibold text-[#F5F5F5]">
-                Statistici Vizitatori
-              </h1>
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050608] px-4 py-12">
+        {/* Ambient radial glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[-180px] left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-[#BEFF46]/[0.07] blur-[120px]"
+        />
+
+        <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0B0D11]/95 p-8 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#BEFF46]/60 to-transparent"
+          />
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#BEFF46]/25 bg-[#BEFF46]/[0.08] text-[#BEFF46]">
+                <Lock className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#BEFF46]">
+                  ANYDO · Command Center
+                </p>
+                <h1 className="font-display text-xl font-bold tracking-tight text-[#F5F5F5]">
+                  Visitor Analytics
+                </h1>
+              </div>
             </div>
           </div>
 
           {!passwordConfigured && (
             <div className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-200">
               Variabila <code className="font-mono text-amber-100">ADMIN_ANALYTICS_PASSWORD</code> nu
-              este setată încă. Adaug-o în <code className="font-mono">.env.local</code> (local)
-              sau în Vercel Environment Variables (producție).
+              este setată încă în Environment Variables.
             </div>
           )}
 
@@ -203,22 +478,32 @@ export function AnalyticsDashboard({
                 htmlFor="admin-password"
                 className="mb-1.5 block text-xs font-medium text-[#A1A1AA]"
               >
-                Parolă acces
+                Parolă administrator
               </label>
-              <input
-                id="admin-password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Introdu parola admin"
-                autoComplete="current-password"
-                required
-                className="w-full rounded-xl border border-[#26282A] bg-[#08090A] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#52525B] focus:border-[#BEFF46] focus:outline-none"
-              />
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  autoComplete="current-password"
+                  required
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#050608] py-3 pr-11 pl-3.5 text-sm text-[#F5F5F5] placeholder-[#52525B] transition-colors focus:border-[#BEFF46]/70 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Ascunde parola" : "Arată parola"}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#71717A] transition-colors hover:text-[#F5F5F5]"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
 
             {authError && (
-              <p className="text-xs font-medium text-red-400" role="alert">
+              <p className="rounded-lg border border-red-500/25 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300" role="alert">
                 {authError}
               </p>
             )}
@@ -226,19 +511,19 @@ export function AnalyticsDashboard({
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full cursor-pointer rounded-xl bg-[#BEFF46] px-4 py-2.5 text-sm font-semibold text-[#050608] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="w-full cursor-pointer rounded-xl bg-[#BEFF46] px-4 py-3 text-sm font-semibold text-[#050608] shadow-[0_0_28px_-6px_rgba(190,255,70,0.5)] transition-all hover:bg-[#D0FF78] disabled:opacity-50"
             >
-              {authLoading ? "Se verifică..." : "Intră în dashboard"}
+              {authLoading ? "Se autentifică..." : "Deschide Dashboard-ul"}
             </button>
           </form>
 
-          <div className="mt-6 border-t border-[#26282A] pt-4 text-center">
+          <div className="mt-6 border-t border-white/[0.08] pt-4 text-center">
             <Link
               href="/ro"
               className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] transition-colors hover:text-[#F5F5F5]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Înapoi la site
+              Înapoi la anydo.eu
             </Link>
           </div>
         </div>
@@ -246,52 +531,72 @@ export function AnalyticsDashboard({
     );
   }
 
-  const referenceNowMs = data?.generatedAt ?? 0;
+  const topCountry = data?.countries[0];
+  const displayedSessions = filteredSessions.slice(0, visibleCount);
 
   return (
-    <div className="min-h-screen bg-[#050608] text-[#F5F5F5]">
-      <header className="sticky top-0 z-20 border-b border-[#26282A] bg-[#050608]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen bg-[#050608] text-[#F5F5F5]">
+      {/* Subtle Top Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(190,255,70,0.08),transparent)]"
+      />
+
+      {/* Floating Smoked-Glass Header */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#07090C]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
               href="/ro"
-              className="font-display text-lg font-bold tracking-tight text-[#F5F5F5]"
+              className="font-display text-xl font-bold tracking-[-0.04em] text-[#F5F5F5] transition-opacity hover:opacity-85"
             >
               any<span className="text-[#BEFF46]">do.</span>
             </Link>
-            <span className="text-[#26282A]">/</span>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#A1A1AA]">
-              Visitor Analytics
-            </span>
-            {data && (
-              <span
-                className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${
-                  data.storageMode === "upstash"
-                    ? "border-[#BEFF46]/30 bg-[#BEFF46]/10 text-[#BEFF46]"
-                    : data.storageMode === "local"
-                      ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
-                      : "border-amber-500/30 bg-amber-500/10 text-amber-300"
-                }`}
-              >
-                {data.storageMode === "upstash"
-                  ? "Upstash Redis"
-                  : data.storageMode === "local"
-                    ? "Local Dev File"
-                    : "Memory (temporar)"}
+            <span className="h-4 w-px bg-white/[0.12]" />
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+                Analytics
               </span>
-            )}
+              {data && (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${
+                    data.storageMode === "upstash"
+                      ? "border-[#BEFF46]/30 bg-[#BEFF46]/10 text-[#BEFF46]"
+                      : data.storageMode === "local"
+                        ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
+                        : "border-amber-500/30 bg-amber-500/10 text-amber-300"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      data.storageMode === "upstash"
+                        ? "bg-[#BEFF46]"
+                        : data.storageMode === "local"
+                          ? "bg-sky-400"
+                          : "bg-amber-400"
+                    }`}
+                  />
+                  {data.storageMode === "upstash"
+                    ? "Upstash Redis"
+                    : data.storageMode === "local"
+                      ? "Local Dev"
+                      : "Memory"}
+                </span>
+              )}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-xl border border-[#26282A] bg-[#111214] p-1">
+            {/* Range Selector */}
+            <div className="flex rounded-xl border border-white/[0.08] bg-[#0D0F13] p-1">
               {RANGES.map((item) => (
                 <button
                   key={item.value}
                   type="button"
                   onClick={() => handleRangeChange(item.value)}
-                  className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                     range === item.value
-                      ? "bg-[#BEFF46] text-[#050608]"
+                      ? "bg-[#BEFF46] text-[#050608] shadow-[0_0_14px_-2px_rgba(190,255,70,0.5)]"
                       : "text-[#A1A1AA] hover:text-[#F5F5F5]"
                   }`}
                 >
@@ -300,35 +605,58 @@ export function AnalyticsDashboard({
               ))}
             </div>
 
+            {/* Live Auto-Refresh Toggle */}
+            <button
+              type="button"
+              onClick={() => setAutoRefresh((prev) => !prev)}
+              title="Actualizare automată la fiecare 15 secunde"
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all ${
+                autoRefresh
+                  ? "border-[#BEFF46]/35 bg-[#BEFF46]/10 text-[#BEFF46]"
+                  : "border-white/[0.08] bg-[#0D0F13] text-[#A1A1AA] hover:text-[#F5F5F5]"
+              }`}
+            >
+              <Radio className={`h-3.5 w-3.5 ${autoRefresh ? "animate-pulse" : ""}`} />
+              <span className="hidden sm:inline">Live 15s</span>
+            </button>
+
             <button
               type="button"
               onClick={() => loadAnalytics(range)}
               disabled={loading}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#26282A] bg-[#111214] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] transition-colors hover:border-[#3F4246] disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] transition-colors hover:border-white/[0.2] disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-              Refresh
+              <span className="hidden sm:inline">Refresh</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={filteredSessions.length === 0}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-1.5 text-xs font-medium text-[#E4E4E7] transition-colors hover:border-[#BEFF46]/40 hover:text-[#BEFF46] disabled:opacity-40"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">CSV</span>
             </button>
 
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#26282A] bg-[#111214] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-red-500/40 hover:text-red-300"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-red-500/40 hover:text-red-300"
             >
               <LogOut className="h-3.5 w-3.5" />
-              Ieșire
+              <span className="hidden sm:inline">Ieșire</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="relative mx-auto max-w-[1440px] space-y-6 px-4 py-7 sm:px-6 lg:px-8">
         {data?.storageMode === "memory" && (
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-200">
-            <strong>Stocare temporară activă:</strong> Pentru a păstra istoricul permanent pe
-            Vercel, conectează o bază gratuită <strong>Upstash Redis</strong> din Vercel Dashboard →
-            Storage (setează <code className="font-mono">UPSTASH_REDIS_REST_URL</code> și{" "}
-            <code className="font-mono">UPSTASH_REDIS_REST_TOKEN</code>).
+            <strong>Stocare temporară activă:</strong> Conectează Upstash Redis în Vercel → Storage
+            și dă Redeploy pentru istoric permanent.
           </div>
         )}
 
@@ -338,115 +666,311 @@ export function AnalyticsDashboard({
           </div>
         )}
 
-        {/* KPI Cards */}
+        {/* Executive KPI Cards */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#26282A] bg-[#111214] p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
-              <span>Total Vizite</span>
-              <Users className="h-4 w-4 text-[#BEFF46]" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-5 shadow-lg">
+            <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.14] to-transparent" />
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#A1A1AA]">Total Vizite</span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#BEFF46]/20 bg-[#BEFF46]/[0.08] text-[#BEFF46]">
+                <Users className="h-4 w-4" />
+              </div>
             </div>
-            <p className="mt-3 font-display text-3xl font-bold text-[#F5F5F5]">
+            <p className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F5F5]">
               {data?.totalVisits ?? 0}
+            </p>
+            <p className="mt-1.5 font-mono text-[11px] text-[#71717A]">
+              Medie {data?.avgPagesPerSession ?? 0} pagini / vizită
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#26282A] bg-[#111214] p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
-              <span>Activi acum (2 min)</span>
-              <Activity className="h-4 w-4 text-[#BEFF46]" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-5 shadow-lg">
+            <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#BEFF46]/40 to-transparent" />
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#A1A1AA]">Activi Acum</span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#BEFF46]/20 bg-[#BEFF46]/[0.08] text-[#BEFF46]">
+                <Activity className="h-4 w-4" />
+              </div>
             </div>
             <div className="mt-3 flex items-center gap-2.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#BEFF46]" />
-              <p className="font-display text-3xl font-bold text-[#F5F5F5]">
+              <span className="relative flex h-2.5 w-2.5">
+                {(data?.activeNow ?? 0) > 0 && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#BEFF46] opacity-75" />
+                )}
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#BEFF46]" />
+              </span>
+              <p className="font-display text-3xl font-bold tracking-tight text-[#F5F5F5]">
                 {data?.activeNow ?? 0}
               </p>
             </div>
-          </div>
-
-          <div className="rounded-2xl border border-[#26282A] bg-[#111214] p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
-              <span>Durată Medie</span>
-              <Clock className="h-4 w-4 text-[#BEFF46]" />
-            </div>
-            <p className="mt-3 font-display text-3xl font-bold text-[#F5F5F5]">
-              {formatDuration(data?.avgDurationSeconds ?? 0)}
+            <p className="mt-1.5 font-mono text-[11px] text-[#71717A]">
+              Sesiuni active în ultimele 2 min
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#26282A] bg-[#111214] p-5">
-            <div className="flex items-center justify-between text-xs text-[#A1A1AA]">
-              <span>Țări Distincte</span>
-              <Globe className="h-4 w-4 text-[#BEFF46]" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-5 shadow-lg">
+            <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.14] to-transparent" />
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#A1A1AA]">Durată Medie</span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#BEFF46]/20 bg-[#BEFF46]/[0.08] text-[#BEFF46]">
+                <Clock className="h-4 w-4" />
+              </div>
             </div>
-            <p className="mt-3 font-display text-3xl font-bold text-[#F5F5F5]">
+            <p className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F5F5]">
+              {formatDuration(data?.avgDurationSeconds ?? 0)}
+            </p>
+            <p className="mt-1.5 font-mono text-[11px] text-[#71717A]">
+              Total timp: {formatDuration(data?.totalDurationSeconds ?? 0)}
+            </p>
+          </div>
+
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-5 shadow-lg">
+            <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.14] to-transparent" />
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#A1A1AA]">Țări Distincte</span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#BEFF46]/20 bg-[#BEFF46]/[0.08] text-[#BEFF46]">
+                <Globe className="h-4 w-4" />
+              </div>
+            </div>
+            <p className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F5F5F5]">
               {data?.uniqueCountries ?? 0}
+            </p>
+            <p className="mt-1.5 truncate font-mono text-[11px] text-[#71717A]">
+              {topCountry
+                ? `Top: ${countryCodeToFlag(topCountry.country)} ${getCountryName(topCountry.country)} (${topCountry.percentage}%)`
+                : "Fără țări încă"}
             </p>
           </div>
         </section>
 
-        {/* Countries & Top Pages */}
+        {/* Traffic Timeline Chart */}
+        <section className="rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-6 shadow-lg">
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5">
+              <TrendingUp className="h-4 w-4 text-[#BEFF46]" />
+              <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
+                Evoluție Trafic
+              </h2>
+            </div>
+            <span className="font-mono text-[11px] text-[#71717A]">
+              {range === "24h" ? "Pe ore (UTC)" : "Pe zile"}
+            </span>
+          </div>
+          <TrafficChart timeline={data?.timeline ?? []} />
+        </section>
+
+        {/* 3-Column Insights: Countries + Devices/Browsers + Pages/Referrers */}
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-2xl border border-[#26282A] bg-[#111214] p-6 lg:col-span-2">
-            <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-              Vizitatori pe Țări
-            </h2>
+          {/* Countries */}
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-6 shadow-lg">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
+                Vizitatori pe Țări
+              </h2>
+              {selectedCountry && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCountry(null)}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#BEFF46]/30 bg-[#BEFF46]/10 px-2 py-0.5 font-mono text-[10px] text-[#BEFF46]"
+                >
+                  Reset filtru <X className="h-3 w-3" />
+                </button>
+              )}
+            </div>
             {!data || data.countries.length === 0 ? (
-              <p className="mt-4 text-sm text-[#71717A]">
-                Nu există încă vizite înregistrate în acest interval.
-              </p>
+              <p className="mt-4 text-sm text-[#71717A]">Nicio vizită încă.</p>
             ) : (
-              <div className="mt-4 space-y-3">
-                {data.countries.map((item) => (
-                  <div key={item.country} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-sm">
-                      <div className="flex items-center gap-2">
-                        <span className="text-base leading-none">
-                          {countryCodeToFlag(item.country)}
-                        </span>
-                        <span className="font-medium text-[#F5F5F5]">
-                          {getCountryName(item.country)}
-                        </span>
-                        <span className="font-mono text-[11px] text-[#71717A]">
-                          ({item.country})
-                        </span>
+              <div className="mt-4 space-y-2.5">
+                {data.countries.slice(0, 8).map((item) => {
+                  const isSelected = selectedCountry === item.country;
+                  return (
+                    <button
+                      key={item.country}
+                      type="button"
+                      onClick={() =>
+                        setSelectedCountry((prev) =>
+                          prev === item.country ? null : item.country,
+                        )
+                      }
+                      className={`w-full cursor-pointer rounded-xl border p-2.5 text-left transition-all ${
+                        isSelected
+                          ? "border-[#BEFF46]/50 bg-[#BEFF46]/[0.07]"
+                          : "border-white/[0.05] bg-[#07080A] hover:border-white/[0.14]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <div className="flex items-center gap-2 truncate">
+                          <span className="text-base leading-none">
+                            {countryCodeToFlag(item.country)}
+                          </span>
+                          <span className="truncate font-medium text-[#F5F5F5]">
+                            {getCountryName(item.country)}
+                          </span>
+                        </div>
+                        <div className="ml-2 flex shrink-0 items-center gap-2.5 font-mono text-[11px]">
+                          <span className="text-[#A1A1AA]">
+                            {formatDuration(item.avgDurationSeconds)}
+                          </span>
+                          <span className="font-semibold text-[#BEFF46]">
+                            {item.visits} ({item.percentage}%)
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-4 font-mono text-xs">
-                        <span className="text-[#A1A1AA]">
-                          medie {formatDuration(item.avgDurationSeconds)}
-                        </span>
-                        <span className="font-semibold text-[#F5F5F5]">
-                          {item.visits} ({item.percentage}%)
-                        </span>
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                        <div
+                          className="h-full rounded-full bg-[#BEFF46] transition-all duration-300"
+                          style={{ width: `${Math.max(4, item.percentage)}%` }}
+                        />
                       </div>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1E21]">
-                      <div
-                        className="h-full rounded-full bg-[#BEFF46]"
-                        style={{ width: `${Math.max(4, item.percentage)}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          <div className="rounded-2xl border border-[#26282A] bg-[#111214] p-6">
+          {/* Devices & Browsers */}
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-6 shadow-lg">
             <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-              Pagini Vizitate
+              Dispozitive & Browsere
             </h2>
-            {!data || data.topPages.length === 0 ? (
-              <p className="mt-4 text-sm text-[#71717A]">Nicio pagină încă.</p>
+
+            {!data || data.devices.length === 0 ? (
+              <p className="mt-4 text-sm text-[#71717A]">Nicio dată încă.</p>
             ) : (
-              <ul className="mt-4 space-y-2.5">
-                {data.topPages.map((page) => (
+              <div className="mt-4 space-y-5">
+                {/* Segmented Device Bar */}
+                <div>
+                  <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                    {data.devices.map((d, idx) => (
+                      <div
+                        key={d.name}
+                        style={{ width: `${Math.max(4, d.percentage)}%` }}
+                        className={
+                          idx === 0
+                            ? "bg-[#BEFF46]"
+                            : idx === 1
+                              ? "bg-sky-400"
+                              : "bg-purple-400"
+                        }
+                        title={`${d.name}: ${d.percentage}%`}
+                      />
+                    ))}
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {data.devices.map((d, idx) => (
+                      <div
+                        key={d.name}
+                        className="rounded-xl border border-white/[0.06] bg-[#07080A] p-2.5"
+                      >
+                        <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+                          <span
+                            className={`h-2 w-2 rounded-full ${
+                              idx === 0
+                                ? "bg-[#BEFF46]"
+                                : idx === 1
+                                  ? "bg-sky-400"
+                                  : "bg-purple-400"
+                            }`}
+                          />
+                          <span>{d.name}</span>
+                        </div>
+                        <p className="mt-1 font-mono text-sm font-semibold text-[#F5F5F5]">
+                          {d.percentage}%
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Browsers */}
+                <div>
+                  <p className="mb-2.5 font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
+                    Browsere
+                  </p>
+                  <div className="space-y-2">
+                    {data.browsers.map((b) => (
+                      <div
+                        key={b.name}
+                        className="flex items-center justify-between rounded-lg border border-white/[0.05] bg-[#07080A] px-3 py-2 text-xs"
+                      >
+                        <span className="text-[#E4E4E7]">{b.name}</span>
+                        <span className="font-mono text-[#A1A1AA]">
+                          {b.visits} <span className="text-[#BEFF46]">({b.percentage}%)</span>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Top Pages / Referrers Tabs */}
+          <div className="rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-6 shadow-lg">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[#BEFF46]" />
+                <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
+                  {rightPanelTab === "pages" ? "Pagini Vizitate" : "Surse Trafic"}
+                </h2>
+              </div>
+              <div className="flex rounded-lg border border-white/[0.08] bg-[#07080A] p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setRightPanelTab("pages")}
+                  className={`cursor-pointer rounded-md px-2 py-0.5 font-medium transition-colors ${
+                    rightPanelTab === "pages"
+                      ? "bg-[#BEFF46] text-[#050608]"
+                      : "text-[#A1A1AA] hover:text-[#F5F5F5]"
+                  }`}
+                >
+                  Pagini
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRightPanelTab("referrers")}
+                  className={`cursor-pointer rounded-md px-2 py-0.5 font-medium transition-colors ${
+                    rightPanelTab === "referrers"
+                      ? "bg-[#BEFF46] text-[#050608]"
+                      : "text-[#A1A1AA] hover:text-[#F5F5F5]"
+                  }`}
+                >
+                  Surse
+                </button>
+              </div>
+            </div>
+
+            {rightPanelTab === "pages" ? (
+              !data || data.topPages.length === 0 ? (
+                <p className="mt-4 text-sm text-[#71717A]">Nicio pagină încă.</p>
+              ) : (
+                <ul className="mt-4 space-y-2">
+                  {data.topPages.map((page) => (
+                    <li
+                      key={page.path}
+                      className="flex items-center justify-between rounded-lg border border-white/[0.05] bg-[#07080A] px-3 py-2 text-xs"
+                    >
+                      <span className="truncate font-mono text-[#E4E4E7]">{page.path}</span>
+                      <span className="ml-3 shrink-0 font-mono font-semibold text-[#BEFF46]">
+                        {page.views}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )
+            ) : !data || data.referrers.length === 0 ? (
+              <p className="mt-4 text-sm text-[#71717A]">Nicio sursă încă.</p>
+            ) : (
+              <ul className="mt-4 space-y-2">
+                {data.referrers.map((ref) => (
                   <li
-                    key={page.path}
-                    className="flex items-center justify-between rounded-lg border border-[#1E2023] bg-[#0B0C0E] px-3 py-2 text-xs"
+                    key={ref.name}
+                    className="flex items-center justify-between rounded-lg border border-white/[0.05] bg-[#07080A] px-3 py-2 text-xs"
                   >
-                    <span className="truncate font-mono text-[#E4E4E7]">{page.path}</span>
-                    <span className="ml-3 shrink-0 font-mono font-semibold text-[#BEFF46]">
-                      {page.views}
+                    <span className="truncate font-mono text-[#E4E4E7]">{ref.name}</span>
+                    <span className="ml-3 shrink-0 font-mono text-[#A1A1AA]">
+                      {ref.visits} <span className="text-[#BEFF46]">({ref.percentage}%)</span>
                     </span>
                   </li>
                 ))}
@@ -456,94 +980,165 @@ export function AnalyticsDashboard({
         </section>
 
         {/* All Visitors Table */}
-        <section className="rounded-2xl border border-[#26282A] bg-[#111214] p-6">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
-              Toți Vizitatorii ({data?.sessions.length ?? 0})
-            </h2>
-            <span className="font-mono text-xs text-[#71717A]">
-              Cele mai recente 500 sesiuni
-            </span>
+        <section className="rounded-2xl border border-white/[0.08] bg-[#0B0D11]/90 p-6 shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="font-display text-base font-semibold text-[#F5F5F5]">
+                Toți Vizitatorii ({filteredSessions.length})
+              </h2>
+              <p className="mt-0.5 text-xs text-[#71717A]">
+                Fiecare sesiune cu țara, orașul, durata reală activă și paginile parcurse
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Caută țară, oraș, pagină..."
+                  className="w-56 rounded-xl border border-white/[0.08] bg-[#07080A] py-1.5 pr-3 pl-8 text-xs text-[#F5F5F5] placeholder-[#52525B] focus:border-[#BEFF46]/60 focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setLiveOnly((prev) => !prev)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  liveOnly
+                    ? "border-[#BEFF46]/45 bg-[#BEFF46]/15 text-[#BEFF46]"
+                    : "border-white/[0.08] bg-[#07080A] text-[#A1A1AA] hover:text-[#F5F5F5]"
+                }`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#BEFF46]" />
+                Doar activi
+              </button>
+            </div>
           </div>
 
-          {!data || data.sessions.length === 0 ? (
-            <p className="mt-6 text-sm text-[#71717A]">
-              Încă nu a intrat niciun vizitator. Deschide site-ul într-un tab nou și apasă Refresh.
-            </p>
-          ) : (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[720px] border-collapse text-left text-xs">
-                <thead>
-                  <tr className="border-b border-[#26282A] font-mono text-[11px] uppercase tracking-wider text-[#71717A]">
-                    <th className="py-3 pr-4">Data / Ora</th>
-                    <th className="py-3 pr-4">Țară & Oraș</th>
-                    <th className="py-3 pr-4">Cât a stat</th>
-                    <th className="py-3 pr-4">Pagini</th>
-                    <th className="py-3 pr-4">Dispozitiv</th>
-                    <th className="py-3">Sursă</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#1E2023]">
-                  {data.sessions.map((session) => {
-                    const isLive = referenceNowMs - session.lastSeenAt <= 2 * 60 * 1000;
-                    return (
-                      <tr key={session.id} className="hover:bg-[#16181B]">
-                        <td className="whitespace-nowrap py-3 pr-4 font-mono text-[#D4D4D8]">
-                          <div className="flex items-center gap-2">
-                            {isLive && (
-                              <span
-                                title="Activ acum"
-                                className="h-2 w-2 rounded-full bg-[#BEFF46]"
-                              />
-                            )}
-                            <span>{formatDateTime(session.startedAt)}</span>
-                          </div>
-                        </td>
-                        <td className="whitespace-nowrap py-3 pr-4">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm">{countryCodeToFlag(session.country)}</span>
-                            <span className="font-medium text-[#F5F5F5]">
-                              {getCountryName(session.country)}
-                            </span>
-                            {session.city && (
-                              <span className="text-[#71717A]">· {session.city}</span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="whitespace-nowrap py-3 pr-4 font-mono font-semibold text-[#BEFF46]">
-                          {formatDuration(session.durationSeconds)}
-                        </td>
-                        <td className="max-w-[240px] py-3 pr-4">
-                          <div className="flex flex-wrap gap-1">
-                            {(session.pages.length > 0 ? session.pages : [session.path]).map(
-                              (p) => (
-                                <span
-                                  key={p}
-                                  className="rounded border border-[#26282A] bg-[#0B0C0E] px-1.5 py-0.5 font-mono text-[11px] text-[#D4D4D8]"
-                                >
-                                  {p}
-                                </span>
-                              ),
-                            )}
-                          </div>
-                        </td>
-                        <td className="whitespace-nowrap py-3 pr-4 text-[#A1A1AA]">
-                          <div className="flex items-center gap-1.5">
-                            <DeviceIcon device={session.device} />
-                            <span>
-                              {session.browser} · {session.os}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="whitespace-nowrap py-3 font-mono text-[#A1A1AA]">
-                          {session.referrer ?? "Direct"}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+          {displayedSessions.length === 0 ? (
+            <div className="mt-6 rounded-xl border border-dashed border-white/[0.08] bg-[#07080A] py-12 text-center">
+              <p className="text-sm text-[#A1A1AA]">
+                {data && data.sessions.length > 0
+                  ? "Niciun vizitator nu corespunde filtrelor curente."
+                  : "Încă nu a intrat niciun vizitator. Deschide site-ul într-un tab nou și apasă Refresh."}
+              </p>
             </div>
+          ) : (
+            <>
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-white/[0.08] font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                      <th className="py-3 pr-4">Când a intrat</th>
+                      <th className="py-3 pr-4">Țară & Oraș</th>
+                      <th className="py-3 pr-4">Cât a stat</th>
+                      <th className="py-3 pr-4">Pagini vizitate</th>
+                      <th className="py-3 pr-4">Dispozitiv</th>
+                      <th className="py-3">Sursă</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/[0.05]">
+                    {displayedSessions.map((session) => {
+                      const isLive = referenceNowMs - session.lastSeenAt <= 2 * 60 * 1000;
+                      const isEngaged = session.durationSeconds >= 30;
+                      return (
+                        <tr
+                          key={session.id}
+                          className="transition-colors hover:bg-white/[0.025]"
+                        >
+                          <td className="whitespace-nowrap py-3.5 pr-4">
+                            <div className="flex items-center gap-2">
+                              <span
+                                title={isLive ? "Activ acum" : "Sesiune încheiată"}
+                                className={`h-2 w-2 shrink-0 rounded-full ${
+                                  isLive ? "bg-[#BEFF46] shadow-[0_0_8px_#BEFF46]" : "bg-white/[0.15]"
+                                }`}
+                              />
+                              <div>
+                                <div className="font-mono text-[#E4E4E7]">
+                                  {formatDateTime(session.startedAt)}
+                                </div>
+                                <div className="text-[11px] text-[#71717A]">
+                                  {formatRelativeTime(session.startedAt, referenceNowMs)}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="whitespace-nowrap py-3.5 pr-4">
+                            <div className="flex items-center gap-2">
+                              <span className="text-base leading-none">
+                                {countryCodeToFlag(session.country)}
+                              </span>
+                              <div>
+                                <div className="font-medium text-[#F5F5F5]">
+                                  {getCountryName(session.country)}
+                                </div>
+                                {session.city && (
+                                  <div className="text-[11px] text-[#71717A]">{session.city}</div>
+                                )}
+                              </div>
+                            </div>
+                          </td>
+                          <td className="whitespace-nowrap py-3.5 pr-4">
+                            <span
+                              className={`inline-flex items-center rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${
+                                isEngaged
+                                  ? "border-[#BEFF46]/30 bg-[#BEFF46]/10 text-[#BEFF46]"
+                                  : "border-white/[0.08] bg-white/[0.03] text-[#D4D4D8]"
+                              }`}
+                            >
+                              {formatDuration(session.durationSeconds)}
+                            </span>
+                          </td>
+                          <td className="max-w-[260px] py-3.5 pr-4">
+                            <div className="flex flex-wrap gap-1">
+                              {(session.pages.length > 0 ? session.pages : [session.path]).map(
+                                (p) => (
+                                  <span
+                                    key={p}
+                                    className="rounded-md border border-white/[0.08] bg-[#07080A] px-2 py-0.5 font-mono text-[11px] text-[#D4D4D8]"
+                                  >
+                                    {p}
+                                  </span>
+                                ),
+                              )}
+                            </div>
+                          </td>
+                          <td className="whitespace-nowrap py-3.5 pr-4 text-[#A1A1AA]">
+                            <div className="flex items-center gap-2">
+                              <DeviceIcon device={session.device} className="h-3.5 w-3.5 text-[#71717A]" />
+                              <span>
+                                {session.browser} · {session.os}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="whitespace-nowrap py-3.5">
+                            <span className="rounded-md border border-white/[0.06] bg-[#07080A] px-2 py-0.5 font-mono text-[11px] text-[#A1A1AA]">
+                              {session.referrer ?? "Direct"}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {filteredSessions.length > visibleCount && (
+                <div className="mt-5 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 25)}
+                    className="cursor-pointer rounded-xl border border-white/[0.1] bg-[#07080A] px-4 py-2 text-xs font-medium text-[#E4E4E7] transition-colors hover:border-[#BEFF46]/50 hover:text-[#BEFF46]"
+                  >
+                    Încarcă mai mult ({filteredSessions.length - visibleCount} rămase)
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </section>
       </main>
