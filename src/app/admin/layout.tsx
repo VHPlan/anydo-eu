@@ -30,6 +30,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "ANYDO — Visitor Analytics",
+  icons: {
+    icon: "/branding/favicon.svg",
+    shortcut: "/branding/favicon.svg",
+  },
   robots: {
     index: false,
     follow: false,

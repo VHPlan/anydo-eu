@@ -320,6 +320,11 @@ export function AnalyticsDashboard({
   }, []);
 
   useEffect(() => {
+    if (!authenticated) return;
+    document.cookie = "anydo_admin_ui=1; path=/; max-age=604800; samesite=lax";
+  }, [authenticated]);
+
+  useEffect(() => {
     if (!authenticated || !autoRefresh) return;
     const id = window.setInterval(() => {
       if (document.visibilityState === "visible") {
