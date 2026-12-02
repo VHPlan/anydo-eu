@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, FileText } from "lucide-react";
+import NextLink from "next/link";
+import { ArrowUpRight, BarChart3, FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { PROJECTS } from "@/config/projects";
@@ -173,6 +174,14 @@ export function Navbar() {
         <div className="hidden md:flex md:items-center md:gap-2.5 lg:gap-3">
           <LanguageSwitcher />
 
+          <NextLink
+            href="/admin/analytics"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.03] px-3 text-[13px] font-medium text-[#C8CBD3] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/60 hover:bg-white/[0.07] hover:text-[#BEFF46] active:scale-[0.98]"
+          >
+            <BarChart3 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Admin</span>
+          </NextLink>
+
           <span className="h-5 w-px bg-white/[0.12]" aria-hidden="true" />
 
           <Link
@@ -281,6 +290,15 @@ export function Navbar() {
           </nav>
 
           <div className="mt-5 flex flex-col gap-2.5 pt-1">
+            <NextLink
+              href="/admin/analytics"
+              onClick={() => setMobileOpen(false)}
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.03] px-6 text-sm font-medium text-[#C8CBD3] transition-colors hover:border-[#BEFF46]/60 hover:text-[#BEFF46]"
+            >
+              <BarChart3 className="h-4 w-4" aria-hidden="true" />
+              <span>Admin</span>
+            </NextLink>
+
             <Link
               href="/request"
               onClick={() => setMobileOpen(false)}
