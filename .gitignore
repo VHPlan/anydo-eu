@@ -21,6 +21,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# local visitor analytics dev storage
+/.data/
+
 # env files
 .env
 .env*.local
