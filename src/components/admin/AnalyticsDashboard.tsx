@@ -532,7 +532,7 @@ export function AnalyticsDashboard({
 
           <div className="mt-6 border-t border-white/[0.08] pt-4 text-center">
             <Link
-              href="/ro"
+              href="/"
               className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] transition-colors hover:text-[#F5F5F5]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -560,7 +560,7 @@ export function AnalyticsDashboard({
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
-              href="/ro"
+              href="/"
               className="font-display text-xl font-bold tracking-[-0.04em] text-[#F5F5F5] transition-opacity hover:opacity-85"
             >
               any<span className="text-[#BEFF46]">do.</span>

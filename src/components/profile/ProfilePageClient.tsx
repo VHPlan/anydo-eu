@@ -30,6 +30,7 @@ interface ProfilePageClientProps {
   projects: StudioProject[];
   inquiries: StoredInquiry[];
   isAdmin: boolean;
+  locale: string;
 }
 
 const STATUS_LABELS: Record<ProjectStatus, string> = {
@@ -82,8 +83,11 @@ export function ProfilePageClient({
   projects,
   inquiries,
   isAdmin,
+  locale,
 }: ProfilePageClientProps) {
   const router = useRouter();
+  const homeHref = `/${locale}`;
+  const requestHref = `/${locale}/request`;
   const [user, setUser] = useState<PublicUser>(initialUser);
   const [nameInput, setNameInput] = useState(initialUser.name);
   const [savingName, setSavingName] = useState(false);
@@ -167,7 +171,7 @@ export function ProfilePageClient({
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "DELETE" });
-    router.push("/ro");
+    router.push(homeHref);
     router.refresh();
   };
 
@@ -184,7 +188,7 @@ export function ProfilePageClient({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
-              href="/ro"
+              href={homeHref}
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#D4D4D8] transition-colors hover:border-white/[0.2] hover:text-[#FFFFFF]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -192,7 +196,7 @@ export function ProfilePageClient({
             </Link>
             <span className="hidden h-4 w-px bg-white/[0.12] sm:inline-block" />
             <Link
-              href="/ro"
+              href={homeHref}
               className="hidden font-display text-lg font-bold tracking-[-0.04em] text-[#F5F5F5] sm:inline-block"
             >
               any<span className="text-[#BEFF46]">do.</span>
@@ -286,7 +290,7 @@ export function ProfilePageClient({
             {/* Quick CTA */}
             <div className="flex flex-wrap gap-2.5">
               <Link
-                href="/ro/request"
+                href={requestHref}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#BEFF46] px-5 py-3 text-xs font-semibold text-[#050608] shadow-[0_0_26px_-6px_rgba(190,255,70,0.5)] transition-all hover:-translate-y-0.5 hover:bg-[#D0FF78]"
               >
                 <span>Trimite un proiect nou</span>
@@ -342,7 +346,7 @@ export function ProfilePageClient({
                     Nu ai încă proiecte active asociate cu acest cont.
                   </p>
                   <Link
-                    href="/ro/request"
+                    href={requestHref}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#BEFF46] hover:underline"
                   >
                     Pornește un proiect cu ANYDO <ArrowUpRight className="h-3.5 w-3.5" />
