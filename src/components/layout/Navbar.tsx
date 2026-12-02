@@ -2,12 +2,13 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import NextLink from "next/link";
-import { ArrowUpRight, BarChart3, FileText } from "lucide-react";
+import { ArrowUpRight, BarChart3, FileText, LogIn, LogOut, User, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { PROJECTS } from "@/config/projects";
 import { Logo } from "@/components/ui/Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { AuthModal, type AuthMode, type AuthUserSummary } from "./AuthModal";
 import { cn } from "@/lib/utils";
 
 const ALL_NAV_ITEMS = [
@@ -26,6 +27,32 @@ const getAdminCookieSnapshot = () =>
   document.cookie.split("; ").some((entry) => entry === "anydo_admin_ui=1");
 const getAdminServerSnapshot = () => false;
 
+const getUserCookieRaw = () => {
+  if (typeof document === "undefined") return "";
+  const match = document.cookie
+    .split("; ")
+    .find((entry) => entry.startsWith("anydo_user_ui="));
+  return match ? match.slice("anydo_user_ui=".length) : "";
+};
+const getUserServerSnapshot = () => "";
+
+function parseUserCookie(raw: string): AuthUserSummary | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(decodeURIComponent(raw)) as Partial<AuthUserSummary>;
+    if (typeof parsed.name === "string" && typeof parsed.email === "string") {
+      return {
+        name: parsed.name,
+        email: parsed.email,
+        role: parsed.role === "admin" ? "admin" : "user",
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export function Navbar() {
   const t = useTranslations("nav");
   const tA11y = useTranslations("a11y");
@@ -34,11 +61,35 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const showAdminLink = useSyncExternalStore(
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<AuthMode>("login");
+  const [userOverride, setUserOverride] = useState<AuthUserSummary | null | undefined>(undefined);
+
+  const hasAdminCookie = useSyncExternalStore(
     subscribeNoop,
     getAdminCookieSnapshot,
     getAdminServerSnapshot,
   );
+  const rawUserCookie = useSyncExternalStore(
+    subscribeNoop,
+    getUserCookieRaw,
+    getUserServerSnapshot,
+  );
+
+  const currentUser = userOverride !== undefined ? userOverride : parseUserCookie(rawUserCookie);
+  const showAdminLink = hasAdminCookie || currentUser?.role === "admin";
+
+  const openAuthModal = (mode: AuthMode) => {
+    setAuthModalMode(mode);
+    setAuthModalOpen(true);
+    setMobileOpen(false);
+  };
+
+  const handleUserLogout = async () => {
+    await fetch("/api/auth/logout", { method: "DELETE" });
+    setUserOverride(null);
+    setMobileOpen(false);
+  };
 
   const isHomePage = pathname === "/" || pathname === "";
   const navItems = NAV_ITEMS;
@@ -188,12 +239,46 @@ export function Navbar() {
           {showAdminLink ? (
             <NextLink
               href="/admin/analytics"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.03] px-3 text-[13px] font-medium text-[#C8CBD3] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/60 hover:bg-white/[0.07] hover:text-[#BEFF46] active:scale-[0.98]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#BEFF46]/30 bg-[#BEFF46]/[0.07] px-3 text-[13px] font-medium text-[#BEFF46] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#BEFF46]/[0.14] active:scale-[0.98]"
             >
               <BarChart3 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Admin</span>
             </NextLink>
           ) : null}
+
+          {currentUser ? (
+            <div className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] pr-1.5 pl-3 text-[13px] text-[#E4E4E7]">
+              <User className="h-3.5 w-3.5 text-[#BEFF46]" aria-hidden="true" />
+              <span className="max-w-[110px] truncate font-medium">{currentUser.name}</span>
+              <button
+                type="button"
+                onClick={handleUserLogout}
+                title="Deconectare"
+                className="cursor-pointer rounded-lg p-1.5 text-[#A1A1AA] transition-colors hover:bg-white/[0.08] hover:text-red-300"
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => openAuthModal("login")}
+                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.03] px-3 text-[13px] font-medium text-[#D4D4D8] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.25] hover:bg-white/[0.07] hover:text-[#FFFFFF]"
+              >
+                <LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Login</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => openAuthModal("register")}
+                className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-[#BEFF46]/35 bg-[#BEFF46]/[0.08] px-3 text-[13px] font-medium text-[#BEFF46] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BEFF46]/70 hover:bg-[#BEFF46]/[0.16]"
+              >
+                <UserPlus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Register</span>
+              </button>
+            </div>
+          )}
 
           <span className="h-5 w-px bg-white/[0.12]" aria-hidden="true" />
 
@@ -307,12 +392,48 @@ export function Navbar() {
               <NextLink
                 href="/admin/analytics"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.03] px-6 text-sm font-medium text-[#C8CBD3] transition-colors hover:border-[#BEFF46]/60 hover:text-[#BEFF46]"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#BEFF46]/35 bg-[#BEFF46]/[0.08] px-6 text-sm font-medium text-[#BEFF46]"
               >
                 <BarChart3 className="h-4 w-4" aria-hidden="true" />
                 <span>Admin</span>
               </NextLink>
             ) : null}
+
+            {currentUser ? (
+              <div className="flex items-center justify-between rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-sm">
+                <span className="flex items-center gap-2 font-medium text-[#F5F5F5]">
+                  <User className="h-4 w-4 text-[#BEFF46]" aria-hidden="true" />
+                  {currentUser.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleUserLogout}
+                  className="inline-flex cursor-pointer items-center gap-1 text-xs text-red-300"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Ieșire
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("login")}
+                  className="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-medium text-[#F5F5F5]"
+                >
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  <span>Login</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("register")}
+                  className="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#BEFF46]/35 bg-[#BEFF46]/[0.08] text-sm font-medium text-[#BEFF46]"
+                >
+                  <UserPlus className="h-4 w-4" aria-hidden="true" />
+                  <span>Register</span>
+                </button>
+              </div>
+            )}
 
             <Link
               href="/request"
@@ -334,6 +455,14 @@ export function Navbar() {
           </div>
         </div>
       ) : null}
+
+      <AuthModal
+        key={authModalOpen ? authModalMode : "closed"}
+        open={authModalOpen}
+        initialMode={authModalMode}
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={(user) => setUserOverride(user)}
+      />
     </header>
   );
 }

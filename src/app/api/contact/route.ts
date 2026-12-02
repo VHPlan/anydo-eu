@@ -1,4 +1,6 @@
+import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
+import { saveInquiry } from "@/lib/studio-projects";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -124,6 +126,25 @@ export async function POST(request: NextRequest) {
 
     if (message.length < 10 || message.length > 4000) {
       return NextResponse.json({ ok: false, code: "INVALID_MESSAGE" }, { status: 400 });
+    }
+
+    // Persist inquiry in Redis/local store so it shows up in /admin/analytics Inbox
+    try {
+      await saveInquiry({
+        id: crypto.randomUUID(),
+        name,
+        email,
+        company,
+        services: servicesList,
+        budget,
+        timeline,
+        message,
+        locale,
+        status: "new",
+        createdAt: Date.now(),
+      });
+    } catch (storeErr) {
+      console.error("[contact] failed to persist inquiry:", storeErr);
     }
 
     const resendApiKey = (process.env.RESEND_API_KEY ?? "").trim();

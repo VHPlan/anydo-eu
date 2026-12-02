@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { USER_SESSION_COOKIE, verifyUserSessionToken } from "@/lib/user-auth";
 
 export const ADMIN_SESSION_COOKIE = "anydo_admin_session";
 export const ADMIN_UI_COOKIE = "anydo_admin_ui";
@@ -64,7 +65,11 @@ export function verifyAdminSessionToken(token: string | undefined, nowMs = Date.
 export async function isAdminAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
-  return verifyAdminSessionToken(token);
+  if (verifyAdminSessionToken(token)) return true;
+
+  const userToken = cookieStore.get(USER_SESSION_COOKIE)?.value;
+  const userSession = verifyUserSessionToken(userToken);
+  return userSession?.role === "admin";
 }
 
 export function getAdminCookieOptions() {
