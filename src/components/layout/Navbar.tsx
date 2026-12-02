@@ -9,6 +9,7 @@ import { PROJECTS } from "@/config/projects";
 import { Logo } from "@/components/ui/Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { AuthModal, type AuthMode, type AuthUserSummary } from "./AuthModal";
+import { ProfileModal } from "./ProfileModal";
 import { cn } from "@/lib/utils";
 
 const ALL_NAV_ITEMS = [
@@ -63,6 +64,7 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<AuthMode>("login");
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [userOverride, setUserOverride] = useState<AuthUserSummary | null | undefined>(undefined);
 
   const hasAdminCookie = useSyncExternalStore(
@@ -232,9 +234,37 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Flag Language Dropdown + Request Form Button + Electric-Lime CTA */}
+        {/* Right: Flag Language Dropdown + Request Form + CTA + Admin & Profile */}
         <div className="hidden md:flex md:items-center md:gap-2.5 lg:gap-3">
           <LanguageSwitcher />
+
+          <span className="h-5 w-px bg-white/[0.12]" aria-hidden="true" />
+
+          <Link
+            href="/request"
+            className={cn(
+              "group inline-flex h-10 items-center gap-2 rounded-xl border px-4 text-[13.5px] font-medium tracking-[-0.01em] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]",
+              pathname === "/request"
+                ? "border-[#BEFF46]/65 bg-[#BEFF46]/[0.12] text-[#BEFF46]"
+                : "border-white/[0.14] bg-white/[0.04] text-[#F5F5F5] hover:border-[#BEFF46]/60 hover:bg-white/[0.07] hover:text-[#BEFF46]"
+            )}
+          >
+            <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{t("requestProject")}</span>
+          </Link>
+
+          <Link
+            href={resolveHref("#contact")}
+            className="group inline-flex h-10 items-center gap-2 rounded-xl bg-[#BEFF46] px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#08090A] shadow-[0_0_26px_-4px_rgba(190,255,70,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D0FF78] hover:shadow-[0_0_34px_-2px_rgba(190,255,70,0.62)] active:scale-[0.98]"
+          >
+            <span>{t("directContact")}</span>
+            <ArrowUpRight
+              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+
+          <span className="h-5 w-px bg-white/[0.12]" aria-hidden="true" />
 
           {showAdminLink ? (
             <NextLink
@@ -247,9 +277,16 @@ export function Navbar() {
           ) : null}
 
           {currentUser ? (
-            <div className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/[0.12] bg-white/[0.04] pr-1.5 pl-3 text-[13px] text-[#E4E4E7]">
-              <User className="h-3.5 w-3.5 text-[#BEFF46]" aria-hidden="true" />
-              <span className="max-w-[110px] truncate font-medium">{currentUser.name}</span>
+            <div className="inline-flex h-10 items-center rounded-xl border border-white/[0.12] bg-white/[0.04] pr-1 text-[13px] text-[#E4E4E7] transition-colors hover:border-[#BEFF46]/45">
+              <button
+                type="button"
+                onClick={() => setProfileModalOpen(true)}
+                title="Deschide profilul tău"
+                className="inline-flex h-full cursor-pointer items-center gap-2 pr-2 pl-3 transition-colors hover:text-[#BEFF46]"
+              >
+                <User className="h-3.5 w-3.5 text-[#BEFF46]" aria-hidden="true" />
+                <span className="max-w-[120px] truncate font-medium">{currentUser.name}</span>
+              </button>
               <button
                 type="button"
                 onClick={handleUserLogout}
@@ -279,32 +316,6 @@ export function Navbar() {
               </button>
             </div>
           )}
-
-          <span className="h-5 w-px bg-white/[0.12]" aria-hidden="true" />
-
-          <Link
-            href="/request"
-            className={cn(
-              "group inline-flex h-10 items-center gap-2 rounded-xl border px-4 text-[13.5px] font-medium tracking-[-0.01em] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]",
-              pathname === "/request"
-                ? "border-[#BEFF46]/65 bg-[#BEFF46]/[0.12] text-[#BEFF46]"
-                : "border-white/[0.14] bg-white/[0.04] text-[#F5F5F5] hover:border-[#BEFF46]/60 hover:bg-white/[0.07] hover:text-[#BEFF46]"
-            )}
-          >
-            <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{t("requestProject")}</span>
-          </Link>
-
-          <Link
-            href={resolveHref("#contact")}
-            className="group inline-flex h-10 items-center gap-2 rounded-xl bg-[#BEFF46] px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#08090A] shadow-[0_0_26px_-4px_rgba(190,255,70,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D0FF78] hover:shadow-[0_0_34px_-2px_rgba(190,255,70,0.62)] active:scale-[0.98]"
-          >
-            <span>{t("directContact")}</span>
-            <ArrowUpRight
-              className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
         </div>
 
         {/* Mobile Controls: Compact Flag Dropdown + Custom Animated Hamburger */}
@@ -388,6 +399,24 @@ export function Navbar() {
           </nav>
 
           <div className="mt-5 flex flex-col gap-2.5 pt-1">
+            <Link
+              href="/request"
+              onClick={() => setMobileOpen(false)}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.05] px-6 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#BEFF46]/60 hover:text-[#BEFF46]"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>{t("requestProject")}</span>
+            </Link>
+
+            <Link
+              href={resolveHref("#contact")}
+              onClick={() => setMobileOpen(false)}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#BEFF46] px-6 text-sm font-semibold text-[#08090A] shadow-[0_0_26px_-4px_rgba(190,255,70,0.45)]"
+            >
+              <span>{t("directContact")}</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
             {showAdminLink ? (
               <NextLink
                 href="/admin/analytics"
@@ -401,10 +430,17 @@ export function Navbar() {
 
             {currentUser ? (
               <div className="flex items-center justify-between rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2.5 text-sm">
-                <span className="flex items-center gap-2 font-medium text-[#F5F5F5]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setProfileModalOpen(true);
+                  }}
+                  className="flex cursor-pointer items-center gap-2 font-medium text-[#F5F5F5] hover:text-[#BEFF46]"
+                >
                   <User className="h-4 w-4 text-[#BEFF46]" aria-hidden="true" />
-                  {currentUser.name}
-                </span>
+                  <span>{currentUser.name}</span>
+                </button>
                 <button
                   type="button"
                   onClick={handleUserLogout}
@@ -434,24 +470,6 @@ export function Navbar() {
                 </button>
               </div>
             )}
-
-            <Link
-              href="/request"
-              onClick={() => setMobileOpen(false)}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-white/[0.14] bg-white/[0.05] px-6 text-sm font-medium text-[#F5F5F5] transition-colors hover:border-[#BEFF46]/60 hover:text-[#BEFF46]"
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-              <span>{t("requestProject")}</span>
-            </Link>
-
-            <Link
-              href={resolveHref("#contact")}
-              onClick={() => setMobileOpen(false)}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#BEFF46] px-6 text-sm font-semibold text-[#08090A] shadow-[0_0_26px_-4px_rgba(190,255,70,0.45)]"
-            >
-              <span>{t("directContact")}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       ) : null}
@@ -463,6 +481,18 @@ export function Navbar() {
         onClose={() => setAuthModalOpen(false)}
         onSuccess={(user) => setUserOverride(user)}
       />
+
+      {currentUser ? (
+        <ProfileModal
+          key={profileModalOpen ? currentUser.email : "closed"}
+          open={profileModalOpen}
+          initialUser={currentUser}
+          showAdminShortcut={showAdminLink}
+          onClose={() => setProfileModalOpen(false)}
+          onUserUpdated={(updated) => setUserOverride(updated)}
+          onLogout={handleUserLogout}
+        />
+      ) : null}
     </header>
   );
 }
