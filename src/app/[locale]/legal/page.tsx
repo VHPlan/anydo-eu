@@ -12,17 +12,34 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata" });
   const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
+  const canonicalUrl = `${baseUrl}/${locale}/legal`;
+  const title = t("legalTitle");
+  const description = t("legalDescription");
 
   return {
-    title: t("legalTitle"),
-    description: t("legalDescription"),
+    title,
+    description,
     alternates: {
-      canonical: `${baseUrl}/${locale}/legal`,
+      canonical: canonicalUrl,
       languages: {
         en: `${baseUrl}/en/legal`,
         de: `${baseUrl}/de/legal`,
         ro: `${baseUrl}/ro/legal`,
+        "x-default": `${baseUrl}/en/legal`,
       },
+    },
+    openGraph: {
+      type: "website",
+      locale: locale === "de" ? "de_DE" : locale === "ro" ? "ro_RO" : "en_US",
+      url: canonicalUrl,
+      siteName: siteConfig.brandName,
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }

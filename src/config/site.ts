@@ -28,6 +28,21 @@ function cleanEnv(value: string | undefined): string {
   return (value ?? "").trim();
 }
 
+export function normalizeCanonicalSiteUrl(rawUrl: string | undefined): string {
+  const cleaned = cleanEnv(rawUrl);
+  if (!cleaned) return "https://anydo.eu";
+  try {
+    const parsed = new URL(cleaned.startsWith("http") ? cleaned : `https://${cleaned}`);
+    if (parsed.hostname.toLowerCase() === "www.anydo.eu" || parsed.hostname.toLowerCase() === "anydo.eu") {
+      parsed.protocol = "https:";
+      parsed.hostname = "anydo.eu";
+    }
+    return parsed.origin;
+  } catch {
+    return "https://anydo.eu";
+  }
+}
+
 export function getDirectContact(): DirectContactConfig {
   const rawWhatsapp = cleanEnv(process.env.NEXT_PUBLIC_CONTACT_WHATSAPP);
   const rawEmail = cleanEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
@@ -92,7 +107,7 @@ export const siteConfig = {
   logoPrefix: "any",
   logoSuffix: "do.",
   tagline: "Anything. Everything. Online.",
-  siteUrl: cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) || "https://anydo.eu",
+  siteUrl: normalizeCanonicalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   defaultLocale: DEFAULT_LOCALE,
   locales: SUPPORTED_LOCALES,
   localeLabels: {
